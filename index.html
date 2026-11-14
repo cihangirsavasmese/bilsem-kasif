@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaşif">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#58CC02">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>BİLSEM Kaşif</title>
+<style>
+:root{
+  --green:#58CC02; --green-d:#46A302; --blue:#1CB0F6; --blue-d:#1899D6;
+  --red:#FF4B4B; --red-d:#EA2B2B; --orange:#FF9600; --yellow:#FFC800;
+  --ink:#3C3C3C; --muted:#777; --line:#E5E5E5; --bg:#F7F9FC; --card:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Nunito","Baloo 2",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+input,select{-webkit-user-select:text;user-select:text;font:inherit}
+h1,h2,h3{margin:0}
+button{font:inherit;color:inherit;margin:0;-webkit-appearance:none;appearance:none}
+.wrap{max-width:920px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 40px}
+.warn{background:#FFF4D6;border:2px solid #FFC800;border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;margin:0 0 14px}
+.tip{background:#E8F6FE;border:2px solid #BDE3F8;border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.45;text-align:left;margin:0 0 14px;color:var(--ink)}
+.tip .btn{margin-top:8px}
+.wrap.narrow{max-width:480px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+
+/* Butonlar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;
+  padding:14px 26px;font-weight:900;font-size:20px;color:#fff;background:var(--green);
+  box-shadow:0 5px 0 var(--green-d);cursor:pointer;letter-spacing:.5px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-d)}
+.btn.red{background:var(--red);box-shadow:0 5px 0 var(--red-d)}
+.btn.red:active{box-shadow:0 1px 0 var(--red-d)}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 var(--blue-d)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue-d);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.sm{font-size:15px;padding:9px 14px;border-radius:12px;box-shadow:0 3px 0 var(--line)}
+.btn.big{width:100%;font-size:26px;padding:20px;border-radius:22px}
+.iconbtn{border:0;background:transparent;font-size:26px;width:48px;height:48px;border-radius:14px;cursor:pointer;
+  display:inline-grid;place-items:center;color:var(--muted)}
+.iconbtn:active{background:#eee}
+
+/* Ana ekran */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hello{font-size:24px;font-weight:800}
+.stats{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px}
+.goal{margin-bottom:16px}
+.goal .gl{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.pbar{height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--yellow);border-radius:10px;transition:width .4s}
+.sect{font-size:20px;font-weight:900;margin:22px 0 10px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stats span{white-space:nowrap}
+/* Dar ekran (telefon, küçük Android tablet): iki sütun, daha büyük seçenek kutuları */
+@media (max-width:520px){
+  .mods{grid-template-columns:repeat(2,1fr)}
+  .hello{font-size:19px}
+  .stats{gap:8px;font-size:16px}
+  .stats .iconbtn{width:40px;height:40px;font-size:22px}
+  body .lesson,body .lesson .opts.big{--osz:clamp(110px,40vw,150px)}
+}
+.mod{background:#fff;border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:14px;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.mod:active{transform:translateY(3px);border-bottom-width:3px;margin-bottom:3px}
+.mod .mi{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:var(--mc)}
+.mod .mn{font-size:19px;font-weight:900}
+.mod .ml{font-size:14px;font-weight:800;color:var(--muted)}
+.pips{display:flex;gap:4px}
+.pips i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.pips i.on{background:var(--mc,var(--green))}
+
+/* Ders */
+.lesson{--cz:clamp(46px,9vw,78px);--osz:clamp(96px,20vw,150px);--mz:clamp(68px,15vw,112px);
+  max-width:920px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 170px;min-height:100vh;min-height:100dvh}
+.lhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar{flex:1;height:18px;background:var(--line);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:10px;transition:width .4s}
+.mtag{font-weight:900;font-size:14px;color:#fff;border-radius:12px;padding:6px 10px;white-space:nowrap}
+.prompt{display:flex;align-items:center;gap:8px;font-size:clamp(22px,4vw,30px);font-weight:900;margin:8px 0 14px}
+.prompt .iconbtn{background:#E8F6FE;color:var(--blue-d);flex:none}
+.stem{display:flex;justify-content:center;margin:0 0 22px;min-height:20px}
+.ic{display:block;width:100%;height:100%;overflow:visible}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cell{width:var(--cz);height:var(--cz);background:#fff;border:2px solid var(--line);border-radius:14px;
+  display:grid;place-items:center;padding:6px}
+.cell.q,.mxc.q{border:3px dashed var(--blue);color:var(--blue);font-size:clamp(26px,5vw,40px);font-weight:900;background:#E8F6FE}
+.row.memo .cell{--cz:clamp(92px,20vw,140px);padding:10px}
+.mx{display:grid;gap:8px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px}
+.mxc{width:var(--mz);height:var(--mz);background:#F8FAFC;border:2px solid #E2E8F0;border-radius:12px;
+  display:grid;place-items:center;padding:8px}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:600px;background:#fff;
+  border:2px solid var(--line);border-radius:20px;padding:14px}
+.flow .ic{width:clamp(44px,8.5vw,66px);height:clamp(44px,8.5vw,66px)}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.num{min-width:clamp(56px,11vw,78px);height:clamp(56px,11vw,78px);padding:0 8px;border-radius:40px;background:#fff;
+  border:3px solid #DDE3EA;display:grid;place-items:center;font-size:clamp(26px,5vw,36px);font-weight:900}
+.num.q{border:3px dashed var(--blue);color:var(--blue);background:#E8F6FE}
+.eqs{display:flex;flex-direction:column;gap:12px;align-items:center}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:clamp(30px,6vw,44px);font-weight:900}
+.eq .gbox{--gz:clamp(84px,18vw,130px);width:var(--gz);height:var(--gz);background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px}
+.eq .sym{--sz:clamp(48px,9vw,64px);width:var(--sz);height:var(--sz);display:inline-block}
+.eq .qm{color:var(--blue)}
+.target{--tz:clamp(120px,26vw,180px);background:#fff;border:3px dashed var(--blue);border-radius:22px;padding:12px;
+  width:var(--tz);height:var(--tz)}
+.bigfig{--bz:clamp(180px,42vw,260px);width:var(--bz);height:var(--bz)}
+.timer{height:14px;background:var(--line);border-radius:8px;overflow:hidden;max-width:420px;margin:0 auto}
+.timer i{display:block;height:100%;width:100%;background:var(--orange);border-radius:8px}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.opts.big{--osz:clamp(104px,21vw,160px)}
+.opt{width:var(--osz);height:var(--osz);background:#fff;border:2px solid var(--line);border-bottom-width:6px;
+  border-radius:22px;padding:12px;display:grid;place-items:center;cursor:pointer;transition:transform .08s}
+.opt:active{transform:translateY(3px)}
+.opt.wide{width:auto;height:auto;padding:12px 14px}
+.opt.ok{background:#D7FFB8;border-color:var(--green)}
+.opt.bad{background:#FFDFE0;border-color:var(--red)}
+.opt.dim{opacity:.45}
+.numopt{font-size:clamp(36px,7vw,54px);font-weight:900}
+.mini{display:flex;gap:6px}
+/* Şekil ölçüleri açıkça verilir (Safari/iPad'de yüzde ölçüler güvenilir değil) */
+.cell .ic{width:calc(var(--cz) - 16px);height:calc(var(--cz) - 16px)}
+.row.memo .cell .ic{width:calc(var(--cz) - 24px);height:calc(var(--cz) - 24px)}
+.mxc .ic{width:calc(var(--mz) - 20px);height:calc(var(--mz) - 20px)}
+.opt .ic{width:calc(var(--osz) - 32px);height:calc(var(--osz) - 32px)}
+.opt .mini .ic{width:clamp(44px,9vw,60px);height:clamp(44px,9vw,60px)}
+.target .ic{width:calc(var(--tz) - 30px);height:calc(var(--tz) - 30px)}
+.bigfig .ic{width:var(--bz);height:var(--bz)}
+.eq .gbox .ic{width:calc(var(--gz) - 20px);height:calc(var(--gz) - 20px)}
+.eq .sym .ic{width:var(--sz);height:var(--sz)}
+.sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(110%);transition:transform .22s;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));z-index:5}
+.sheet.show{transform:none}
+.sheet.ok{background:#D7FFB8;color:#4A9A00}
+.sheet.bad{background:#FFDFE0;color:var(--red-d)}
+.sheet-in{max-width:890px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fb{font-size:24px;font-weight:900}
+.lvup{font-size:17px;font-weight:800;margin-top:4px}
+
+/* Sonuç */
+.result{text-align:center;padding-top:8vh}
+.result .big-ico{font-size:84px}
+.result h1{font-size:34px;margin:6px 0 4px}
+.rstars{font-size:54px;letter-spacing:6px;margin:10px 0}
+.rstars .off{opacity:.2}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.rbox{border-radius:18px;padding:12px;color:#fff;font-weight:900}
+.rbox small{display:block;font-size:13px;opacity:.95}
+.rbox b{font-size:26px}
+
+/* Kurulum & PIN */
+.setup{text-align:center}
+.setup .logo{font-size:72px}
+.setup p{color:var(--muted);font-weight:700}
+.field{display:block;text-align:left;font-weight:800;margin:12px 0}
+.field input,.field select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font-size:18px;background:#fff}
+.err{color:var(--red-d);font-weight:800;min-height:22px}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.pin{width:min(340px,100%);text-align:center}
+.dots{font-size:34px;letter-spacing:10px;margin:12px 0;color:var(--blue-d)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.key{height:62px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:#fff;font-size:24px;font-weight:900;cursor:pointer}
+.key:active{transform:translateY(3px);border-bottom-width:2px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Ebeveyn paneli */
+.parent{-webkit-user-select:text;user-select:text}
+.parent h2{font-size:19px;margin:0 0 12px}
+.parent .card{margin-bottom:14px}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ptop h1{font-size:24px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.pc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px}
+.pc small{display:block;color:var(--muted);font-weight:800;font-size:13px}
+.pc b{font-size:24px}
+.pc span{font-size:13px;color:var(--muted);font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px;min-width:0}
+.chart .v{font-size:11px;font-weight:800;color:var(--muted)}
+.chart .b{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;min-height:3px}
+.chart .d{font-size:11px;font-weight:800;color:var(--muted)}
+.chart .col.today .d{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.tw{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:6px 8px;white-space:nowrap}
+.tbl td{padding:9px 8px;border-top:1px solid var(--line);font-weight:700;white-space:nowrap}
+.tbl td.wrapok{white-space:normal}
+.lvl{display:inline-flex;align-items:center;gap:6px}
+.lvl button{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:900;cursor:pointer}
+.lvl b{min-width:16px;text-align:center}
+.tag{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:900;color:#fff}
+.hint{color:var(--muted);font-weight:700;font-size:14px;line-height:1.45}
+.lvinfo{margin:0;padding-left:20px;font-size:14px;font-weight:700;color:var(--muted);line-height:1.6}
+.lvinfo li.cur{color:var(--ink)}
+details summary{cursor:pointer;font-weight:900;padding:6px 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 14px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:800;margin:12px 0}
+.chk input{width:22px;height:22px}
+.brow{display:flex;flex-wrap:wrap;gap:10px}
+.ok-msg{color:var(--green-d);font-weight:800;margin-left:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   BİLSEM Kaşif — tek dosyalık, internetsiz çalışan çalışma programı
+   Bölümler: 1) Yardımcılar  2) Şekil çizimi  3) Soru üreticileri
+             4) Kayıt/ilerleme  5) Çocuk ekranları  6) Ebeveyn paneli
+   ===================================================================== */
+
+/* ---------- 1) Yardımcılar ---------- */
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const sample = (a, k) => shuffle(a).slice(0, k);
+const norm = r => ((r % 360) + 360) % 360;
+const range = n => Array.from({length:n}, (_, i) => i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dayOffset(n){ const d = new Date(); d.setDate(d.getDate() + n); return d; }
+
+/* ---------- 2) Şekil çizimi (SVG) ---------- */
+const COLORS = {red:'#EF4444', blue:'#3B82F6', green:'#22C55E', yellow:'#FACC15', purple:'#A855F7', orange:'#F97316'};
+const DARK   = {red:'#B91C1C', blue:'#1D4ED8', green:'#15803D', yellow:'#CA8A04', purple:'#7E22CE', orange:'#C2410C'};
+const CNAME  = {red:'kırmızı', blue:'mavi', green:'yeşil', yellow:'sarı', purple:'mor', orange:'turuncu'};
+const SNAME  = {circle:'daire', square:'kare', triangle:'üçgen', star:'yıldız', diamond:'baklava dilimi', heart:'kalp', hexagon:'altıgen', cross:'artı'};
+const BASIC  = ['circle','square','triangle','star','diamond','heart','hexagon','cross'];
+const CKEYS  = Object.keys(COLORS);
+
+function polyPts(n, r, rot){
+  return range(n).map(i => { const a = (rot + i * 360 / n) * Math.PI / 180; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (50 + r * Math.sin(a)).toFixed(1); }).join(' ');
+}
+function starPts(){
+  return range(10).map(i => { const a = (-90 + i * 36) * Math.PI / 180, r = i % 2 ? 19 : 44; return (50 + r * Math.cos(a)).toFixed(1) + ',' + (52 + r * Math.sin(a)).toFixed(1); }).join(' ');
+}
+function shapeEl(s, fill, stroke, sw){
+  const a = `fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"`;
+  switch(s){
+    case 'circle':   return `<circle cx="50" cy="50" r="40" ${a}/>`;
+    case 'square':   return `<rect x="12" y="12" width="76" height="76" rx="8" ${a}/>`;
+    case 'triangle': return `<polygon points="50,10 91,86 9,86" ${a}/>`;
+    case 'diamond':  return `<polygon points="50,7 88,50 50,93 12,50" ${a}/>`;
+    case 'hexagon':  return `<polygon points="${polyPts(6, 42, 0)}" ${a}/>`;
+    case 'star':     return `<polygon points="${starPts()}" ${a}/>`;
+    case 'heart':    return `<path d="M50 87 C22 67 6 49 16 29 C26 11 46 15 50 31 C54 15 74 11 84 29 C94 49 78 67 50 87Z" ${a}/>`;
+    case 'cross':    return `<polygon points="38,10 62,10 62,38 90,38 90,62 62,62 62,90 38,90 38,62 10,62 10,38 38,38" ${a}/>`;
+    case 'arrow':    return `<polygon points="10,38 56,38 56,16 92,50 56,84 56,62 10,62" ${a}/>`;
+    case 'ell':      return `<polygon points="22,10 46,10 46,66 82,66 82,90 22,90" ${a}/>`;
+  }
+  return '';
+}
+/* Bir "öğe": s=şekil, c=renk, z=boyut, r=dönme, f=dolgu, n=adet, m=ayna, in=iç şekil */
+function mk(o){ return Object.assign({s:'circle', c:'red', z:1, r:0, f:'solid', n:1, m:0, in:null}, o); }
+function ikey(it){ return [it.s, it.c, it.z, norm(it.r), it.f, it.n, it.m, it.in ? it.in.s + it.in.c : ''].join('|'); }
+
+const LAYOUT = {
+  1:[[50,50]], 2:[[28,50],[72,50]], 3:[[50,27],[27,72],[73,72]], 4:[[28,28],[72,28],[28,72],[72,72]],
+  5:[[25,25],[75,25],[50,50],[25,75],[75,75]], 6:[[28,20],[72,20],[28,50],[72,50],[28,80],[72,80]],
+  7:[[20,20],[50,20],[80,20],[50,50],[20,80],[50,80],[80,80]],
+  8:[[20,20],[50,20],[80,20],[20,50],[80,50],[20,80],[50,80],[80,80]],
+  9:[[20,20],[50,20],[80,20],[20,50],[50,50],[80,50],[20,80],[50,80],[80,80]]
+};
+const LSCALE = {1:1, 2:.42, 3:.4, 4:.4, 5:.34, 6:.3, 7:.27, 8:.27, 9:.27};
+
+function itemG(it){
+  if(it.n > 1){
+    const sub = Object.assign({}, it, {n:1}), k = LSCALE[it.n];
+    return LAYOUT[it.n].map(([x, y]) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-50 -50)">${itemG(sub)}</g>`).join('');
+  }
+  const col = COLORS[it.c], dk = DARK[it.c];
+  let body = it.f === 'outline' ? shapeEl(it.s, '#fff', col, 9) : shapeEl(it.s, col, dk, 4);
+  if(it.in) body += `<g transform="translate(50 50) scale(.4) translate(-50 -50)">${shapeEl(it.in.s, COLORS[it.in.c], DARK[it.in.c], 6)}</g>`;
+  const tf = ['translate(50 50)'];
+  if(it.r) tf.push(`rotate(${it.r})`);
+  if(it.m) tf.push('scale(-1 1)');
+  if(it.z !== 1) tf.push(`scale(${it.z})`);
+  tf.push('translate(-50 -50)');
+  return `<g transform="${tf.join(' ')}">${body}</g>`;
+}
+function svgItem(it){ return `<svg class="ic" viewBox="0 0 100 100">${itemG(it)}</svg>`; }
+
+/* Renkli kareli tablo (hafıza ve eşini bul) */
+function svgGrid(cells, n){
+  const g = 4, cs = (100 - g * (n + 1)) / n; let out = '';
+  for(let i = 0; i < n * n; i++){
+    const r = Math.floor(i / n), c = i % n, x = g + c * (cs + g), y = g + r * (cs + g), k = cells[i];
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cs.toFixed(1)}" height="${cs.toFixed(1)}" rx="4" fill="${k ? COLORS[k] : '#F1F5F9'}"${k ? ` stroke="${DARK[k]}" stroke-width="1.5"` : ''}/>`;
+  }
+  return `<svg class="ic" viewBox="0 0 100 100"><rect width="100" height="100" rx="8" fill="#CBD5E1"/>${out}</svg>`;
+}
+const gkey = cells => cells.map(x => x ? x[0] : '-').join('');
+
+/* Karelerden oluşan şekil (döndürme soruları) */
+const ROT90 = cs => cs.map(([x, y]) => [2 - y, x]);
+const MIRR  = cs => cs.map(([x, y]) => [2 - x, y]);
+function xform(cs, rot, mir){ let r = mir ? MIRR(cs) : cs; for(let i = 0; i < norm(rot) / 90; i++) r = ROT90(r); return r; }
+function pkey(cs){
+  const mx = Math.min(...cs.map(c => c[0])), my = Math.min(...cs.map(c => c[1]));
+  return cs.map(([x, y]) => [x - mx, y - my]).sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(c => c.join('')).join(';');
+}
+function randPoly(k){
+  const set = [[rnd(3), rnd(3)]]; let guard = 0;
+  while(set.length < k && guard++ < 300){
+    const [x, y] = pick(set), [dx, dy] = pick([[1,0],[-1,0],[0,1],[0,-1]]), nx = x + dx, ny = y + dy;
+    if(nx < 0 || ny < 0 || nx > 2 || ny > 2 || set.some(c => c[0] === nx && c[1] === ny)) continue;
+    set.push([nx, ny]);
+  }
+  return set;
+}
+function svgPoly(p){
+  const rects = p.cells.map(([x, y]) => `<rect x="${8 + x * 28}" y="${8 + y * 28}" width="28" height="28" fill="${COLORS[p.color]}" stroke="${DARK[p.color]}" stroke-width="2.5" stroke-linejoin="round"/>`).join('');
+  return `<svg class="ic" viewBox="0 0 100 100"><g transform="translate(50 50) rotate(${p.rot}) ${p.mir ? 'scale(-1 1)' : ''} translate(-50 -50)">${rects}</g></svg>`;
+}
+
+/* Seçenek listesi: doğru + tekrar etmeyen çeldiriciler, karıştırılmış */
+function finish(correct, cands, count, keyFn){
+  const list = [correct], seen = new Set([keyFn(correct)]);
+  for(const d of cands){ if(list.length >= count) break; const k = keyFn(d); if(!seen.has(k)){ seen.add(k); list.push(d); } }
+  const order = shuffle(range(list.length));
+  return {opts: order.map(i => list[i]), answer: order.indexOf(0)};
+}
+function muts(it, o){
+  o = o || {}; const out = [], sh = o.shapes || BASIC, co = o.colors || CKEYS, attrs = o.attrs || ['s','c'];
+  for(let i = 0; i < 40; i++){
+    const m = Object.assign({}, it), w = pick(attrs);
+    if(w === 's') m.s = pick(sh);
+    if(w === 'c') m.c = pick(co);
+    if(w === 'n') m.n = Math.max(1, Math.min(9, it.n + pick([-2,-1,1,2])));
+    if(w === 'z') m.z = pick([.3,.41,.55,.74,1]);
+    out.push(m);
+  }
+  return out;
+}
+const rowHTML = (seq, hide) => `<div class="row">${seq.map((it, i) => i === hide ? '<div class="cell q">?</div>' : `<div class="cell">${svgItem(it)}</div>`).join('')}</div>`;
+const flowHTML = items => `<div class="flow">${items.map(svgItem).join('')}</div>`;
+
+/* ---------- 3) Soru üreticileri (her biri: seviye -> soru) ---------- */
+
+/* ÖRÜNTÜ */
+function genPattern(L){
+  const sh = sample(BASIC, 4), co = sample(CKEYS, 4);
+  let seq = [], hide, count = 4, extra = [], attrs = ['s','c'];
+  if(L <= 1){
+    const byColor = rnd(2) === 0, A = mk({s:sh[0], c:co[0]});
+    const B = byColor ? mk({s:sh[0], c:co[1]}) : mk({s:sh[1], c:co[0]});
+    for(let i = 0; i < 6; i++) seq.push(i % 2 ? B : A);
+    hide = 5; count = 3;
+    extra = [byColor ? mk({s:sh[0], c:co[2]}) : mk({s:sh[2], c:co[0]})];
+  } else if(L === 2){
+    const same = rnd(3) === 0, unit = [0,1,2].map(i => mk({s:sh[i], c:same ? co[0] : co[i]})), len = 6 + rnd(3);
+    for(let i = 0; i < len; i++) seq.push(unit[i % 3]);
+    hide = len - 1;
+    extra = [mk({s:sh[3], c:same ? co[0] : co[3]})];
+  } else if(L === 3){
+    const pat = pick(['AAB','ABB','AABB','ABAC','ABCC','AABC']);
+    const map = {A:mk({s:sh[0], c:co[0]}), B:mk({s:sh[1], c:co[1]}), C:mk({s:sh[2], c:co[2]})};
+    const P = pat.length, len = Math.min(10, P * 2 + 1 + rnd(2));
+    for(let i = 0; i < len; i++) seq.push(map[pat[i % P]]);
+    hide = rnd(3) === 0 ? P + rnd(len - P - 1) : len - 1;
+    extra = Object.values(map);
+  } else if(L === 4){
+    const v = rnd(3), c = co[0];
+    if(v === 0){                                   // dönen şekil
+      const s = pick(['arrow','arrow','ell']);
+      const step = s === 'ell' ? pick([90,-90]) : pick([90,-90,45,-45]), r0 = pick([0,90,180,270]);
+      for(let i = 0; i < 5; i++) seq.push(mk({s, c, r:norm(r0 + i * step)}));
+      hide = 4;
+      extra = [0,45,90,135,180,225,270,315].filter(r => s !== 'ell' || r % 90 === 0).map(r => mk({s, c, r}));
+      if(s === 'ell') extra = extra.concat([0,90,180,270].map(r => mk({s, c, r, m:1})));
+    } else if(v === 1){                            // artan sayı
+      const s = sh[0], step = pick([1,1,2]), start = step === 2 ? 1 : 1 + rnd(2);
+      for(let i = 0; i < 5; i++) seq.push(mk({s, c, n:start + i * step}));
+      hide = 4; attrs = ['n'];
+      const n = seq[4].n;
+      extra = [n - 1, n + 1, n - 2].filter(x => x >= 1 && x <= 9).map(x => mk({s, c, n:x}));
+    } else {                                       // büyüyen / küçülen
+      const s = sh[0], zs = [.3,.41,.55,.74,1]; if(rnd(2)) zs.reverse();
+      zs.forEach(z => seq.push(mk({s, c, z})));
+      hide = pick([4,4,2]); attrs = ['z'];
+      extra = zs.map(z => mk({s, c, z}));
+    }
+  } else {
+    const v = rnd(3);
+    if(v === 0){                                   // şekil 2'li, renk 3'lü tekrar
+      for(let i = 0; i < 7; i++) seq.push(mk({s:sh[i % 2], c:co[i % 3]}));
+      hide = 6;
+      extra = [mk({s:sh[1], c:co[0]}), mk({s:sh[0], c:co[1]}), mk({s:sh[0], c:co[2]}), mk({s:sh[1], c:co[2]})];
+    } else if(v === 1){                            // dönme + renk
+      const step = pick([90,-90]), r0 = pick([0,90,180,270]);
+      for(let i = 0; i < 6; i++) seq.push(mk({s:'arrow', c:co[i % 2], r:norm(r0 + i * step)}));
+      hide = 5; const t = seq[5];
+      extra = [mk({s:'arrow', c:co[0], r:t.r}), mk({s:'arrow', c:t.c, r:norm(t.r + 90)}), mk({s:'arrow', c:t.c, r:norm(t.r + 180)}), mk({s:'arrow', c:co[0], r:norm(t.r - 90)})];
+    } else {                                       // artan sayı + değişen şekil
+      for(let i = 0; i < 5; i++) seq.push(mk({s:sh[i % 2], c:co[i % 2], n:i + 1}));
+      hide = 4;
+      extra = [mk({s:sh[0], c:co[0], n:4}), mk({s:sh[0], c:co[0], n:6}), mk({s:sh[1], c:co[1], n:5}), mk({s:sh[1], c:co[1], n:6})];
+    }
+  }
+  const correct = seq[hide], ck = ikey(correct);
+  const cands = shuffle(extra.concat(seq)).filter(x => ikey(x) !== ck).concat(muts(correct, {shapes:sh, colors:co, attrs}));
+  const f = finish(correct, cands, count, ikey);
+  return {prompt: hide === seq.length - 1 ? 'Sırada hangisi gelmeli?' : 'Soru işaretinin yerine hangisi gelmeli?',
+          stem: rowHTML(seq, hide), opts: f.opts.map(svgItem), answer: f.answer};
+}
+
+/* FARKLI OLAN */
+function genOdd(L){
+  const s = pick(BASIC), c = pick(CKEYS); let n = 4, base, odd, items;
+  const oddIdx = () => rnd(n);
+  if(L <= 1){ base = mk({s, c}); odd = mk({s, c:pick(CKEYS.filter(x => x !== c))}); }
+  else if(L === 2){ base = mk({s, c}); odd = mk({s:pick(BASIC.filter(x => x !== s)), c}); }
+  else if(L === 3){
+    n = 5; const v = rnd(3);
+    if(v === 0){ base = mk({s, c}); odd = mk({s, c, z:.55}); }
+    else if(v === 1){ base = mk({s, c}); odd = mk({s, c, f:'outline'}); }
+    else { base = mk({s, c, f:'outline'}); odd = mk({s, c}); }
+  } else if(L === 4){
+    n = 5; const s2 = pick(['arrow','ell','ell']), r0 = pick([0,90,180,270]);
+    base = mk({s:s2, c, r:r0});
+    odd = (s2 === 'ell' && rnd(2)) ? mk({s:s2, c, r:r0, m:1}) : mk({s:s2, c, r:norm(r0 + pick([90,180,270]))});
+  } else {
+    const shs = sample(BASIC, 4), cos = sample(CKEYS, 4), k = 2 + rnd(4), ok = k + (k > 2 && rnd(2) ? -1 : 1), oi = oddIdx();
+    items = shs.map((x, i) => mk({s:x, c:cos[i], n:i === oi ? ok : k}));
+    return {prompt:'Hangisi diğerlerinden farklı?', stem:'', big:true, opts:items.map(svgItem), answer:oi};
+  }
+  const oi = oddIdx();
+  items = range(n).map(i => i === oi ? odd : base);
+  return {prompt:'Hangisi diğerlerinden farklı?', stem:'', big:true, opts:items.map(svgItem), answer:oi};
+}
+
+/* MATRİS */
+function genMatrix(L){
+  const sh = sample(BASIC, 4), co = sample(CKEYS, 4);
+  let N = 3, cell, miss, extra = [], count = 4;
+  if(L <= 1){
+    N = 2; const A = mk({s:sh[0], c:co[0]}), B = mk({s:sh[1], c:co[1]});
+    cell = r => r === 0 ? A : B; miss = 3; count = 3;
+    extra = [A, mk({s:sh[2], c:co[2]}), mk({s:sh[1], c:co[0]})];
+  } else if(L === 2){
+    N = 2; cell = (r, c) => mk({s:sh[c], c:co[r]}); miss = rnd(4);
+    const r = Math.floor(miss / 2), c = miss % 2;
+    extra = [mk({s:sh[c], c:co[1 - r]}), mk({s:sh[1 - c], c:co[r]}), mk({s:sh[1 - c], c:co[1 - r]}), mk({s:sh[2], c:co[r]}), mk({s:sh[c], c:co[2]})];
+  } else if(L === 3){
+    const k = pick([1,2]);
+    cell = (r, c) => mk({s:sh[(r + k * c) % 3], c:co[0]}); miss = pick([8,8,rnd(9)]);
+    extra = range(4).map(i => mk({s:sh[i], c:co[0]}));
+  } else if(L === 4){
+    cell = (r, c) => mk({s:sh[(r + c) % 3], c:co[(r + 2 * c) % 3]}); miss = pick([8,8,rnd(9)]);
+    for(let i = 0; i < 3; i++) for(let j = 0; j < 3; j++) extra.push(mk({s:sh[i], c:co[j]}));
+  } else {
+    const byRow = rnd(2) === 0;
+    cell = (r, c) => byRow ? mk({s:sh[r], c:co[r], n:c + 1}) : mk({s:sh[c], c:co[c], n:r + 1});
+    miss = pick([8,8,rnd(9)]);
+    const t = cell(Math.floor(miss / 3), miss % 3);
+    extra = [1,2,3,4].map(n => mk({s:t.s, c:t.c, n})).concat([0,1,2].map(i => mk({s:sh[i], c:co[i], n:t.n})));
+  }
+  const correct = cell(Math.floor(miss / N), miss % N);
+  const f = finish(correct, shuffle(extra).concat(muts(correct, {shapes:sh, colors:co})), count, ikey);
+  let h = `<div class="mx" style="grid-template-columns:repeat(${N},auto)">`;
+  for(let i = 0; i < N * N; i++) h += i === miss ? '<div class="mxc q">?</div>' : `<div class="mxc">${svgItem(cell(Math.floor(i / N), i % N))}</div>`;
+  return {prompt:'Boş kutuya hangisi gelmeli?', stem:h + '</div>', opts:f.opts.map(svgItem), answer:f.answer};
+}
+
+/* SAYILAR */
+function numOpts(ans, count, extra){
+  const near = shuffle([ans + 1, ans - 1, ans + 2, ans - 2]), far = shuffle([ans + 3, ans - 3, ans + 4, ans + 5]);
+  const cands = (extra || []).concat(near, far).filter(x => x >= 1 && x !== ans);
+  const f = finish(ans, cands, count, String);
+  return {opts: f.opts.map(x => `<span class="numopt">${x}</span>`), answer: f.answer};
+}
+const seqHTML = (seq, hide) => `<div class="seq">${seq.map((x, i) => i === hide ? '<span class="num q">?</span>' : `<span class="num">${x}</span>`).join('')}</div>`;
+function genNumber(L){
+  let prompt, stem, ans, count = 4, extra = [];
+  if(L <= 1){
+    const n = 1 + rnd(5), s = pick(BASIC), c = pick(CKEYS);
+    stem = flowHTML(range(n).map(() => mk({s, c}))); prompt = `Kaç tane ${SNAME[s]} var?`; ans = n; count = 3;
+  } else if(L === 2){
+    const s = pick(BASIC), c = pick(CKEYS), k = 2 + rnd(5), total = Math.max(k + 3, 8 + rnd(4));
+    const items = range(k).map(() => mk({s, c}));
+    while(items.length < total){
+      const v = rnd(3);
+      items.push(v === 0 ? mk({s, c:pick(CKEYS.filter(x => x !== c))})
+               : v === 1 ? mk({s:pick(BASIC.filter(x => x !== s)), c})
+               : mk({s:pick(BASIC.filter(x => x !== s)), c:pick(CKEYS.filter(x => x !== c))}));
+    }
+    stem = flowHTML(shuffle(items)); prompt = `Kaç tane ${CNAME[c]} ${SNAME[s]} var?`; ans = k;
+    extra = [items.filter(x => x.s === s).length, items.filter(x => x.c === c).length];
+  } else if(L === 3){
+    const step = pick([1,2,2,5,-1,-2]), start = step > 0 ? (step === 5 ? rnd(3) * 5 : 1 + rnd(8)) : 9 + rnd(8);
+    const seq = range(5).map(i => start + i * step), hide = rnd(3) === 0 ? 1 + rnd(3) : 4;
+    stem = seqHTML(seq, hide); ans = seq[hide]; extra = [ans + step, ans - step];
+    prompt = hide === 4 ? 'Sırada hangi sayı gelmeli?' : 'Soru işaretinin yerine hangi sayı gelmeli?';
+  } else if(L === 4){
+    const a = 1 + rnd(5), b = 1 + rnd(5), s = pick(BASIC), c1 = pick(CKEYS), c2 = pick(CKEYS);
+    const box = (n, c) => `<span class="gbox">${svgItem(mk({s, c, n}))}</span>`;
+    stem = `<div class="eq">${box(a, c1)}<span>+</span>${box(b, c2)}<span>=</span><span class="qm">?</span></div>`;
+    prompt = 'Hepsi kaç tane eder?'; ans = a + b; extra = [Math.max(a, b), a + b + 1];
+  } else {
+    const v = rnd(3);
+    if(v === 0){
+      let seq;
+      if(rnd(4) === 0) seq = [1,2,4,8,16];
+      else { const step = pick([3,4,5,10,-3]), start = step > 0 ? 1 + rnd(6) : 14 + rnd(8); seq = range(5).map(i => start + i * step); }
+      const hide = rnd(3) === 0 ? 2 + rnd(2) : 4;
+      stem = seqHTML(seq, hide); ans = seq[hide]; extra = [seq[Math.max(0, hide - 1)] + 1, ans + 2];
+      prompt = hide === 4 ? 'Sırada hangi sayı gelmeli?' : 'Soru işaretinin yerine hangi sayı gelmeli?';
+    } else if(v === 1){
+      const [a, b] = pick([[1,2],[2,1],[2,3],[3,-1],[1,3]]), seq = [1 + rnd(5)];
+      for(let i = 0; i < 5; i++) seq.push(seq[i] + (i % 2 ? b : a));
+      stem = seqHTML(seq, 5); ans = seq[5]; extra = [seq[4] + b, seq[4] + 1]; prompt = 'Sırada hangi sayı gelmeli?';
+    } else {
+      const [s1, s2] = sample(BASIC, 2), [c1, c2] = sample(CKEYS, 2);
+      const X = `<span class="sym">${svgItem(mk({s:s1, c:c1}))}</span>`, Y = `<span class="sym">${svgItem(mk({s:s2, c:c2}))}</span>`;
+      const k = 1 + rnd(5), m = 1 + rnd(5), Q = '<span class="qm">?</span>';
+      if(rnd(2)){
+        stem = `<div class="eqs"><div class="eq">${X}<span>+</span>${X}<span>=</span><span>${2 * k}</span></div><div class="eq">${X}<span>=</span>${Q}</div></div>`;
+        ans = k; extra = [2 * k];
+      } else {
+        stem = `<div class="eqs"><div class="eq">${X}<span>=</span><span>${k}</span></div><div class="eq">${X}<span>+</span>${Y}<span>=</span><span>${k + m}</span></div><div class="eq">${Y}<span>=</span>${Q}</div></div>`;
+        ans = m; extra = [k + m, k];
+      }
+      prompt = 'Soru işareti kaç olmalı?';
+    }
+  }
+  const f = numOpts(ans, count, extra);
+  return {prompt, stem, opts:f.opts, answer:f.answer};
+}
+
+/* HAFIZA */
+function moveOne(cells){
+  const c = cells.slice(), fl = [], em = [];
+  c.forEach((x, i) => (x ? fl : em).push(i));
+  const a = pick(fl), b = pick(em); c[b] = c[a]; c[a] = null; return c;
+}
+function genMemory(L){
+  if(L <= 2){
+    const k = L <= 1 ? 2 : 3, shs = sample(BASIC, k), cos = sample(CKEYS, k);
+    const items = shs.map((s, i) => mk({s, c:cos[i]})), seen = new Set(items.map(ikey));
+    let pool = [];
+    BASIC.forEach(s => CKEYS.forEach(c => { const it = mk({s, c}); if(!seen.has(ikey(it))) pool.push(it); }));
+    pool = shuffle(pool);
+    if(L === 2){ const sim = x => items.some(i => i.s === x.s || i.c === x.c) ? 1 : 0; pool.sort((a, b) => sim(b) - sim(a)); pool = shuffle(pool.slice(0, 12)).concat(pool.slice(12)); }
+    const f = finish(pick(items), pool, L <= 1 ? 3 : 4, ikey);
+    return {prompt:'Hangisini gördün?', stem:'', big:true, opts:f.opts.map(svgItem), answer:f.answer,
+            memo:{html:`<div class="row memo">${items.map(it => `<div class="cell">${svgItem(it)}</div>`).join('')}</div>`, ms:L <= 1 ? 3000 : 4000}};
+  }
+  if(L === 4){
+    const shs = sample(BASIC, 3), cos = sample(CKEYS, 3), items = shs.map((s, i) => mk({s, c:cos[i]}));
+    const f = finish([0,1,2], shuffle([[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]), 3, p => p.join(''));
+    return {prompt:'Hangisi aynı sıradaydı?', stem:'', wide:true,
+            opts:f.opts.map(p => `<span class="mini">${p.map(i => svgItem(items[i])).join('')}</span>`), answer:f.answer,
+            memo:{html:`<div class="row memo">${items.map(it => `<div class="cell">${svgItem(it)}</div>`).join('')}</div>`, ms:5000}};
+  }
+  const k = L === 3 ? 3 : 4, color = pick(CKEYS), cells = Array(9).fill(null);
+  sample(range(9), k).forEach(i => cells[i] = color);
+  const f = finish(cells, range(40).map(() => moveOne(cells)), L === 3 ? 3 : 4, gkey);
+  return {prompt:'Aynı kareler hangisinde boyalıydı?', stem:'', big:true, opts:f.opts.map(c => svgGrid(c, 3)), answer:f.answer,
+          memo:{html:`<div class="bigfig">${svgGrid(cells, 3)}</div>`, ms:L === 3 ? 4000 : 5000}};
+}
+
+/* EŞİNİ BUL */
+function varyGrid(cells, pal){
+  const c = cells.slice(), fl = [], em = [];
+  c.forEach((x, i) => (x ? fl : em).push(i));
+  const v = rnd(3);
+  if(v === 0 && em.length){ const a = pick(fl), b = pick(em); c[b] = c[a]; c[a] = null; }
+  else if(v === 1){ const i = pick(fl); c[i] = pick(pal.filter(x => x !== c[i])); }
+  else { const i = rnd(c.length), j = rnd(c.length); [c[i], c[j]] = [c[j], c[i]]; }
+  return c;
+}
+function genMatch(L){
+  const target = h => `<div class="target">${h}</div>`;
+  if(L <= 1){
+    const s = pick(BASIC), c = pick(CKEYS), t = mk({s, c});
+    const os = () => pick(BASIC.filter(x => x !== s)), oc = () => pick(CKEYS.filter(x => x !== c));
+    const f = finish(t, shuffle([mk({s, c:oc()}), mk({s:os(), c}), mk({s:os(), c:oc()})]).concat(muts(t)), 3, ikey);
+    return {prompt:'Hangisi tıpatıp aynısı?', stem:target(svgItem(t)), opts:f.opts.map(svgItem), answer:f.answer};
+  }
+  if(L === 2){
+    const OUT = ['circle','square','hexagon','diamond'], IN = ['circle','square','triangle','star','heart'];
+    const [c1, c2, c3] = sample(CKEYS, 3), so = pick(OUT), si = pick(IN);
+    const oi = () => pick(IN.filter(x => x !== si));
+    const t = mk({s:so, c:c1, f:'outline', in:{s:si, c:c2}});
+    const cands = shuffle([
+      mk({s:so, c:c1, f:'outline', in:{s:oi(), c:c2}}),
+      mk({s:so, c:c1, f:'outline', in:{s:si, c:c3}}),
+      mk({s:pick(OUT.filter(x => x !== so)), c:c1, f:'outline', in:{s:si, c:c2}}),
+      mk({s:so, c:c3, f:'outline', in:{s:si, c:c2}}),
+      mk({s:so, c:c1, f:'outline', in:{s:oi(), c:c3}})
+    ]);
+    const f = finish(t, cands, 4, ikey);
+    return {prompt:'Hangisi tıpatıp aynısı?', stem:target(svgItem(t)), opts:f.opts.map(svgItem), answer:f.answer};
+  }
+  if(L === 3 || L === 4){
+    const N = L === 3 ? 2 : 3; let cells, pal;
+    if(N === 2){ pal = sample(CKEYS, 3); do { cells = range(4).map(() => pick(pal)); } while(new Set(cells).size < 2); }
+    else { pal = sample(CKEYS, 2); cells = Array(9).fill(null); sample(range(9), 5).forEach((i, j) => cells[i] = pal[j % 2]); }
+    const f = finish(cells, range(80).map(() => varyGrid(cells, pal)), 4, gkey);
+    return {prompt:'Hangisi tıpatıp aynısı?', stem:target(svgGrid(cells, N)), opts:f.opts.map(c => svgGrid(c, N)), answer:f.answer};
+  }
+  // Seviye 5: döndürülmüş şekil, ayna görüntüsü tuzaklı
+  let base, R, M;
+  for(;;){
+    base = randPoly(pick([4,5,5]));
+    if(base.length < 4) continue;
+    R = new Set([0,90,180,270].map(r => pkey(xform(base, r, 0))));
+    M = [0,90,180,270].map(r => pkey(xform(base, r, 1)));
+    if(!M.some(k => R.has(k))) break;
+  }
+  const color = pick(CKEYS), P = (cells, rot, mir) => ({cells, rot, mir, color});
+  const key = p => pkey(xform(p.cells, p.rot, p.mir));
+  const turned = [90,180,270].filter(r => pkey(xform(base, r, 0)) !== pkey(base));   // hedeften farklı görünen dönüşler
+  const correct = P(base, pick(turned.length ? turned : [90,180,270]), 0);
+  const cands = shuffle([0,90,180,270]).map(r => P(base, r, 1));
+  for(let i = 0; i < 30; i++){
+    const o = randPoly(base.length);
+    if(o.length === base.length && !R.has(pkey(o)) && !M.includes(pkey(o))) cands.splice(2, 0, P(o, pick([0,90,180,270]), 0));
+  }
+  const f = finish(correct, cands.filter(p => !R.has(key(p))), 4, key);
+  return {prompt:'Hangisi bu şeklin döndürülmüş hali?', stem:target(svgPoly(P(base, 0, 0))), opts:f.opts.map(svgPoly), answer:f.answer};
+}
+
+/* Modül listesi */
+const MODULES = [
+  {id:'oruntu', name:'Örüntü',      icon:'🧩', color:'#CE82FF', gen:genPattern,
+   info:['AB örüntüsü (yalnız renk ya da yalnız şekil değişir)','ABC örüntüsü','AAB / ABB / AABB örüntüleri, aradaki eksik','Dönen şekil, büyüme ve artan sayı örüntüleri','İki kural birden (şekil + renk, dönme + renk, sayı + şekil)']},
+  {id:'farkli', name:'Farklı Olan', icon:'🔍', color:'#FF9600', gen:genOdd,
+   info:['Rengi farklı olan','Şekli farklı olan','Boyutu ya da dolu/boş hali farklı olan','Yönü farklı olan (döndürme / ayna)','Sayısı farklı olan (şekil ve renk yanıltıcı)']},
+  {id:'matris', name:'Matris',      icon:'🔲', color:'#1CB0F6', gen:genMatrix,
+   info:['2×2: satırlar aynı','2×2: satır = renk, sütun = şekil','3×3: her satır ve sütunda farklı şekil','3×3: şekil ve renk kuralı birlikte','3×3: artan sayı + şekil kuralı']},
+  {id:'sayi',   name:'Sayılar',     icon:'🔢', color:'#58CC02', gen:genNumber,
+   info:['1–5 arası sayma','Karışık şekiller arasından hedefi sayma','Sayı örüntüleri (+1, +2, +5, −1, −2)','Görsel toplama (10\'a kadar)','Zor örüntüler ve şekil–sayı bulmacaları']},
+  {id:'hafiza', name:'Hafıza',      icon:'🧠', color:'#FF4B4B', gen:genMemory,
+   info:['2 şekli hatırla (3 sn)','3 şekli hatırla (4 sn, benzer çeldiriciler)','3×3 tabloda 3 karenin yeri (4 sn)','3 şeklin sırası (5 sn)','3×3 tabloda 4 karenin yeri (5 sn)']},
+  {id:'esini',  name:'Eşini Bul',   icon:'👀', color:'#FFC800', gen:genMatch,
+   info:['Aynı şekli bul','İç içe şekillerde aynısını bul','2×2 renk deseninin aynısı','3×3 desenin aynısı','Döndürülmüş şekli bul (ayna görüntüsü tuzaklı)']}
+];
+const MOD = Object.fromEntries(MODULES.map(m => [m.id, m]));
+const MAX_LEVEL = 5;        // her modülde 5 seviye
+const PROG_TO_LEVEL = 5;    // seviye atlamak için gereken "dolu kutu"
+const WRONG_TO_DROP = 3;    // art arda bu kadar yanlışta bir seviye düşer
+
+/* ---------- 4) Kayıt ve ilerleme ---------- */
+const STORE_KEY = 'bilsemKasif.v1';
+function fresh(){
+  const mods = {}; MODULES.forEach(m => mods[m.id] = {level:1, prog:0, wrong:0});
+  return {v:1, profile:{name:'', pin:'', created:Date.now()}, settings:{lessonLen:8, dailyGoal:2, tts:true, sfx:true},
+          modules:mods, xp:0, stars:0, days:{}, log:[], events:[], streak:{count:0, last:''}, lastBackup:0};
+}
+/* Tarayıcı kayda izin veriyor mu? (dosya önizlemesi gibi bazı açılış biçimlerinde vermez) */
+const STORAGE_OK = (() => { try { localStorage.setItem('__kasif_t', '1'); localStorage.removeItem('__kasif_t'); return true; } catch(e){ return false; } })();
+const storageWarn = () => STORAGE_OK ? '' : '<p class="warn">⚠️ Bu açılış biçiminde ilerleme kaydedilemiyor. Uygulamayı internet adresinden ya da Ana Ekran simgesinden açın.</p>';
+function migrate(o){
+  const r = Object.assign(fresh(), o || {});
+  r.profile = Object.assign(fresh().profile, (o && o.profile) || {});
+  r.settings = Object.assign(fresh().settings, (o && o.settings) || {});
+  const src = (o && o.modules) || {}; r.modules = {};
+  MODULES.forEach(m => r.modules[m.id] = Object.assign({level:1, prog:0, wrong:0}, src[m.id] || {}));
+  ['log','events'].forEach(k => { if(!Array.isArray(r[k])) r[k] = []; });
+  if(!r.days || typeof r.days !== 'object') r.days = {};
+  if(!r.streak) r.streak = {count:0, last:''};
+  return r;
+}
+function load(){ try { const s = localStorage.getItem(STORE_KEY); if(s) return migrate(JSON.parse(s)); } catch(e){} return null; }
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} }
+function dayRec(k){ return S.days[k] || (S.days[k] = {q:0, c:0, xp:0, lessons:0, ms:0}); }
+function streakNow(){ const l = S.streak.last; return (l === dayKey() || l === dayKey(dayOffset(-1))) ? S.streak.count : 0; }
+
+/* Bir cevabı kaydeder, seviyeyi günceller */
+function record(q, ok, ms){
+  const d = dayRec(dayKey()), st = S.modules[q.mid], res = {up:false, down:false, to:st.level};
+  d.q++;
+  if(ok){ d.c++; d.xp += 10; S.xp += 10; Lsn.xp += 10; Lsn.correct++; }
+  S.log.push({t:Date.now(), m:q.mid, l:q.level, ok:ok ? 1 : 0, ms, p:q.prompt});
+  if(S.log.length > 5000) S.log.splice(0, S.log.length - 5000);
+  if(ok){
+    st.wrong = 0; st.prog++;
+    if(st.prog >= PROG_TO_LEVEL){
+      if(st.level < MAX_LEVEL){
+        S.events.push({t:Date.now(), m:q.mid, from:st.level, to:st.level + 1});
+        st.level++; st.prog = 0; res.up = true; res.to = st.level; Lsn.levelUps.push({m:q.mid, to:st.level});
+      } else st.prog = PROG_TO_LEVEL;
+    }
+  } else {
+    st.prog = Math.max(0, st.prog - 1); st.wrong++;
+    if(st.wrong >= WRONG_TO_DROP){
+      st.wrong = 0;
+      if(st.level > 1){ S.events.push({t:Date.now(), m:q.mid, from:st.level, to:st.level - 1}); st.level--; st.prog = 2; res.down = true; res.to = st.level; }
+    }
+  }
+  if(S.events.length > 300) S.events.splice(0, S.events.length - 300);
+  save();
+  return res;
+}
+
+/* Ses: sesli okuma + efektler */
+let trVoice = null;
+function loadVoices(){ try { trVoice = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)) || null; } catch(e){} }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(t, force){
+  if(!('speechSynthesis' in window) || !S || (!S.settings.tts && !force)) return;
+  try {
+    if(!trVoice) loadVoices();
+    if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; if(trVoice) u.voice = trVoice; u.rate = .9; u.pitch = 1.1; speechSynthesis.speak(u);
+  } catch(e){}
+}
+let actx = null;
+function tone(freqs, dur, type){
+  if(!S || !S.settings.sfx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    actx = actx || new AC(); if(actx.state === 'suspended') actx.resume();
+    let t = actx.currentTime; dur = dur || .12;
+    freqs.forEach(f => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + .03); t += dur * .9;
+    });
+  } catch(e){}
+}
+
+/* ---------- 5) Çocuk ekranları ---------- */
+const app = document.getElementById('app');
+let S = load();
+let Lsn = null;       // süren ders
+let pinBuf = '';
+/* Geri tuşu (Android) / geri kaydırma (iPad): dersten ya da panelden çıkınca uygulama kapanmasın, ana ekrana dönsün */
+let histPushed = false, ignorePop = false;
+function pushNav(){ if(!histPushed){ try { history.pushState({kasif:1}, ''); histPushed = true; } catch(e){} } }
+function popNav(){ if(histPushed){ histPushed = false; ignorePop = true; try { history.back(); } catch(e){ ignorePop = false; } } }
+window.addEventListener('popstate', () => {
+  if(ignorePop){ ignorePop = false; return; }
+  histPushed = false;
+  closePin();
+  if(Lsn){
+    if(confirm('Dersten çıkmak istiyor musun?')){ leaveLesson(); renderHome(); } else pushNav();
+  } else if(S && S.profile.name && S.profile.pin) renderHome();
+});
+
+const PRAISE = ['Harika!','Süpersin!','Aferin!','Çok iyi!','Mükemmel!','Bravo!'];
+const ENCOURAGE = ['Olsun, doğrusu bu!','Az kaldı, doğrusu bu!','Bir dahakine yaparsın!'];
+
+function renderSetup(){
+  app.innerHTML = `<div class="wrap narrow"><div class="card setup">
+    <div class="logo">🦉</div><h1>BİLSEM Kaşif</h1>
+    ${storageWarn()}
+    <div id="installTip">${installTip()}</div>
+    <p>Ebeveyn kurulumu: çocuğunuzun adını ve size özel 4 rakamlı bir şifre girin. Şifre, ilerleme panelini (🔒) açmak için kullanılır.</p>
+    <label class="field">Çocuğun adı<input id="su-name" maxlength="20" autocomplete="off"></label>
+    <label class="field">Ebeveyn şifresi (4 rakam)<input id="su-pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <p class="err" id="su-err"></p>
+    <button class="btn" data-act="setup">Başla</button>
+  </div></div>`;
+}
+
+function renderHome(){
+  const d = S.days[dayKey()] || {lessons:0}, goal = S.settings.dailyGoal, done = d.lessons || 0;
+  const cards = MODULES.map(m => {
+    const st = S.modules[m.id], master = st.level === MAX_LEVEL && st.prog >= PROG_TO_LEVEL;
+    return `<button class="mod" style="--mc:${m.color}" data-act="start" data-mode="${m.id}">
+      <span class="mi">${m.icon}</span><span class="mn">${m.name}</span>
+      <span class="ml">${master ? 'Usta 👑' : 'Seviye ' + st.level}</span>
+      <span class="pips">${range(PROG_TO_LEVEL).map(i => `<i class="${i < st.prog ? 'on' : ''}"></i>`).join('')}</span>
+    </button>`;
+  }).join('');
+  app.innerHTML = `<div class="wrap">
+    <header class="top">
+      <div class="hello">Merhaba <b>${esc(S.profile.name)}</b> 👋</div>
+      <div class="stats"><span>🔥 ${streakNow()}</span><span>⭐ ${S.stars}</span><span>💎 ${S.xp}</span>
+        <button class="iconbtn" data-act="parent" aria-label="Ebeveyn paneli">🔒</button></div>
+    </header>
+    ${storageWarn()}
+    <section class="card goal">
+      <div class="gl"><span>${done >= goal ? 'Bugünkü hedef tamam! 🎉' : 'Bugünkü hedef'}</span><span>${Math.min(done, goal)} / ${goal} ders</span></div>
+      <div class="pbar"><i style="width:${Math.min(100, done / goal * 100)}%"></i></div>
+    </section>
+    <button class="btn big" data-act="start" data-mode="mixed">▶ Günün Dersi</button>
+    <div class="sect">Oyunlar</div>
+    <div class="mods">${cards}</div>
+  </div>`;
+}
+
+function startLesson(mode){
+  Lsn = {mode, idx:0, total:S.settings.lessonLen, correct:0, xp:0, start:Date.now(), levelUps:[], lastMod:null, timer:null, q:null, answered:false};
+  pushNav();
+  nextQ();
+}
+function chooseModule(){
+  if(Lsn.mode !== 'mixed') return Lsn.mode;
+  // Karışık derste zorlandığı modüller biraz daha sık gelir
+  const pool = MODULES.filter(m => m.id !== Lsn.lastMod);
+  const w = pool.map(m => { const r = S.log.filter(e => e.m === m.id).slice(-20); const acc = r.length ? r.filter(e => e.ok).length / r.length : .6; return 1 + (1 - acc) * 2; });
+  let t = Math.random() * w.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < pool.length; i++){ t -= w[i]; if(t <= 0) return pool[i].id; }
+  return pool[pool.length - 1].id;
+}
+function nextQ(){
+  if(Lsn.idx >= Lsn.total) return finishLesson();
+  const mid = chooseModule(), lvl = S.modules[mid].level, q = MOD[mid].gen(lvl);
+  q.mid = mid; q.level = lvl; Lsn.q = q; Lsn.lastMod = mid; Lsn.answered = false;
+  if(q.memo) showMemo(q); else showQ(q);
+}
+function lessonFrame(inner, q){
+  const m = MOD[q.mid];
+  return `<div class="lesson">
+    <div class="lhead"><button class="iconbtn" data-act="quit" aria-label="Dersten çık">✕</button>
+      <div class="bar"><i style="width:${Lsn.idx / Lsn.total * 100}%"></i></div>
+      <span class="mtag" style="background:${m.color}">${m.icon} ${q.level}</span></div>
+    ${inner}<div id="sheet" class="sheet"></div></div>`;
+}
+function showMemo(q){
+  app.innerHTML = lessonFrame(`<div class="prompt"><span>İyi bak, aklında tut! 👀</span></div>
+    <div class="stem">${q.memo.html}</div><div class="timer"><i id="tbar"></i></div>`, q);
+  window.scrollTo(0, 0);
+  speak('İyi bak, aklında tut!');
+  const bar = document.getElementById('tbar');
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${q.memo.ms}ms linear`; bar.style.width = '0%'; }));
+  Lsn.timer = setTimeout(() => { if(Lsn){ Lsn.timer = null; showQ(q); } }, q.memo.ms);
+}
+function showQ(q){
+  app.innerHTML = lessonFrame(`<div class="prompt"><button class="iconbtn" data-act="speak" aria-label="Soruyu oku">🔊</button><span>${esc(q.prompt)}</span></div>
+    ${q.stem ? `<div class="stem">${q.stem}</div>` : ''}
+    <div class="opts${q.big ? ' big' : ''}">${q.opts.map((o, i) => `<button class="opt${q.wide ? ' wide' : ''}" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>`, q);
+  window.scrollTo(0, 0);
+  Lsn.qStart = Date.now();
+  speak(q.prompt);
+}
+function answer(i){
+  if(!Lsn || Lsn.answered || !Lsn.q) return;
+  const q = Lsn.q; Lsn.answered = true;
+  const ok = i === q.answer, res = record(q, ok, Date.now() - Lsn.qStart);
+  document.querySelectorAll('.opt').forEach((el, j) => el.classList.add(j === q.answer ? 'ok' : j === i ? 'bad' : 'dim'));
+  const bar = document.querySelector('.bar i'); if(bar) bar.style.width = ((Lsn.idx + 1) / Lsn.total * 100) + '%';
+  const msg = ok ? pick(PRAISE) : pick(ENCOURAGE);
+  if(ok) tone([660, 880]); else tone([300, 220], .18, 'triangle');
+  if(res.up) setTimeout(() => tone([523, 659, 784, 1047], .12), 320);
+  speak(res.up ? msg + ' Yeni seviyeye geçtin!' : msg);
+  const sh = document.getElementById('sheet');
+  sh.className = 'sheet show ' + (ok ? 'ok' : 'bad');
+  sh.innerHTML = `<div class="sheet-in"><div><div class="fb">${ok ? '✅' : '👆'} ${msg}</div>
+    ${res.up ? `<div class="lvup">🎉 Yeni seviye: ${MOD[q.mid].name} ${res.to}</div>` : ''}</div>
+    <button class="btn${ok ? '' : ' red'}" data-act="next">Devam</button></div>`;
+}
+function leaveLesson(){
+  if(Lsn.timer) clearTimeout(Lsn.timer);
+  dayRec(dayKey()).ms += Date.now() - Lsn.start; save();
+  Lsn = null;
+}
+function quitLesson(){
+  if(!Lsn) return;
+  if(!confirm('Dersten çıkmak istiyor musun?')) return;
+  leaveLesson(); popNav(); renderHome();
+}
+function finishLesson(){
+  const t = dayKey(), d = dayRec(t);
+  d.ms += Date.now() - Lsn.start; d.lessons++;
+  if(S.streak.last !== t){ S.streak.count = S.streak.last === dayKey(dayOffset(-1)) ? S.streak.count + 1 : 1; S.streak.last = t; }
+  const acc = Lsn.correct / Lsn.total, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
+  S.stars += stars; save();
+  tone([523, 659, 784, 1047], .13); speak('Tebrikler! Dersi bitirdin.');
+  const ups = Lsn.levelUps.map(u => `<div class="lvup">🎉 ${MOD[u.m].icon} ${MOD[u.m].name}: Seviye ${u.to}</div>`).join('');
+  app.innerHTML = `<div class="wrap narrow result">
+    <div class="big-ico">🏆</div><h1>Tebrikler ${esc(S.profile.name)}!</h1>
+    <div class="rstars">${range(3).map(i => `<span class="${i < stars ? '' : 'off'}">⭐</span>`).join('')}</div>
+    <div class="rgrid">
+      <div class="rbox" style="background:var(--green)"><small>Doğru</small><b>${Lsn.correct} / ${Lsn.total}</b></div>
+      <div class="rbox" style="background:var(--yellow)"><small>Puan</small><b>+${Lsn.xp}</b></div>
+      <div class="rbox" style="background:var(--orange)"><small>Seri</small><b>🔥 ${streakNow()}</b></div>
+    </div>${ups}
+    <p style="margin-top:22px"><button class="btn big" data-act="home">Devam</button></p></div>`;
+  Lsn = null;
+}
+
+/* ---------- 6) Ebeveyn paneli ---------- */
+function openPin(){
+  closePin(); pinBuf = '';
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'pinModal';
+  m.innerHTML = `<div class="card pin"><h3>Ebeveyn Girişi</h3><div class="dots" id="pinDots">○○○○</div>
+    <div class="keys">${[1,2,3,4,5,6,7,8,9,'✕',0,'⌫'].map(k => `<button class="key" data-act="pinkey" data-k="${k}">${k}</button>`).join('')}</div></div>`;
+  document.body.appendChild(m);
+  pushNav();
+}
+function closePin(){ const m = document.getElementById('pinModal'); if(m) m.remove(); }
+function pinKey(k){
+  if(k === '✕'){ closePin(); popNav(); return; }
+  if(k === '⌫') pinBuf = pinBuf.slice(0, -1); else if(pinBuf.length < 4) pinBuf += k;
+  const dots = document.getElementById('pinDots');
+  dots.textContent = '●'.repeat(pinBuf.length) + '○'.repeat(4 - pinBuf.length);
+  if(pinBuf.length === 4){
+    if(pinBuf === S.profile.pin){ closePin(); renderParent(); }
+    else { pinBuf = ''; dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake'); setTimeout(() => { dots.textContent = '○○○○'; }, 350); }
+  }
+}
+const pct = x => x == null ? '–' : '%' + Math.round(x * 100);
+function fmtDur(ms){ const m = Math.round(ms / 60000); return m >= 60 ? Math.floor(m / 60) + ' sa ' + (m % 60) + ' dk' : m + ' dk'; }
+function fmtDT(t){ const d = new Date(t); return d.getDate() + '.' + (d.getMonth() + 1) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function modStats(mid, since){
+  const L = S.log.filter(e => e.m === mid && e.t >= (since || 0)), n = L.length, c = L.filter(e => e.ok).length;
+  return {n, c, acc: n ? c / n : null, ms: n ? L.reduce((a, e) => a + e.ms, 0) / n : null};
+}
+function accColor(a){ return a == null ? '#CBD5E1' : a >= .8 ? '#58CC02' : a >= .6 ? '#FFC800' : '#FF9600'; }
+
+function renderParent(msg){
+  const all = Object.values(S.days).reduce((a, d) => ({q:a.q + (d.q || 0), c:a.c + (d.c || 0), ms:a.ms + (d.ms || 0), lessons:a.lessons + (d.lessons || 0)}), {q:0, c:0, ms:0, lessons:0});
+  const td = S.days[dayKey()] || {q:0, c:0, ms:0, lessons:0};
+  const activeDays = Object.values(S.days).filter(d => d.q > 0).length;
+  const week = Date.now() - 7 * 864e5;
+
+  // Son 14 gün
+  const days = range(14).map(i => { const d = dayOffset(i - 13), k = dayKey(d); return {d, k, v:S.days[k] || {q:0, c:0, ms:0}}; });
+  const maxQ = Math.max(8, ...days.map(x => x.v.q));
+  const chart = days.map(x => {
+    const a = x.v.q ? x.v.c / x.v.q : null;
+    return `<div class="col${x.k === dayKey() ? ' today' : ''}" title="${x.k}: ${x.v.q} soru, ${pct(a)} doğru, ${fmtDur(x.v.ms || 0)}">
+      <span class="v">${x.v.q || ''}</span><span class="b" style="height:${Math.round(x.v.q / maxQ * 120)}px;background:${accColor(a)}"></span>
+      <span class="d">${x.d.getDate()}.${x.d.getMonth() + 1}</span></div>`;
+  }).join('');
+
+  // Modül tablosu + öneri
+  const rows = MODULES.map(m => {
+    const st = S.modules[m.id], A = modStats(m.id), W = modStats(m.id, week);
+    return {m, st, A, W, html:`<tr>
+      <td><span class="tag" style="background:${m.color}">${m.icon}</span> ${m.name}</td>
+      <td><span class="lvl"><button data-act="lvl" data-m="${m.id}" data-d="-1">−</button><b>${st.level}</b><button data-act="lvl" data-m="${m.id}" data-d="1">+</button></span></td>
+      <td>${st.prog} / ${PROG_TO_LEVEL}</td><td>${A.n}</td><td>${pct(A.acc)}</td>
+      <td style="color:${W.acc == null ? 'inherit' : accColor(W.acc) === '#58CC02' ? '#46A302' : '#C2410C'}">${pct(W.acc)} <small>(${W.n})</small></td>
+      <td>${A.ms == null ? '–' : (A.ms / 1000).toFixed(1) + ' sn'}</td></tr>`};
+  });
+  const judged = rows.filter(r => r.W.n >= 5).sort((a, b) => a.W.acc - b.W.acc);
+  let advice = 'Öneri için yeterli veri yok. Her oyundan en az 5 soru çözüldüğünde burada güçlü ve zayıf alanlar görünür.';
+  if(judged.length >= 2){
+    const lo = judged[0], hi = judged[judged.length - 1];
+    advice = `Son 7 günde en güçlü alan <b>${hi.m.name}</b> (${pct(hi.W.acc)}), en çok zorlandığı alan <b>${lo.m.name}</b> (${pct(lo.W.acc)}). ` +
+      (lo.W.acc < .6 ? `${lo.m.name} oyununu birlikte, sesli düşünerek birkaç kez oynamanız iyi olur.` : 'Genel gidiş dengeli.');
+  }
+
+  const info = MODULES.map(m => `<details><summary>${m.icon} ${m.name} — şu an Seviye ${S.modules[m.id].level}</summary>
+    <ol class="lvinfo">${m.info.map((t, i) => `<li class="${i + 1 === S.modules[m.id].level ? 'cur' : ''}">${t}</li>`).join('')}</ol></details>`).join('');
+
+  const events = S.events.slice(-8).reverse().map(e => `<tr><td>${fmtDT(e.t)}</td><td>${MOD[e.m] ? MOD[e.m].name : e.m}</td>
+    <td>${e.to > e.from ? '⬆️' : '⬇️'} ${e.from} → ${e.to}${e.manual ? ' <small>(elle)</small>' : ''}</td></tr>`).join('');
+  const wrongs = S.log.filter(e => !e.ok).slice(-12).reverse().map(e => `<tr><td>${fmtDT(e.t)}</td><td>${MOD[e.m] ? MOD[e.m].name : e.m}</td>
+    <td>${e.l}</td><td>${(e.ms / 1000).toFixed(1)} sn</td><td class="wrapok">${esc(e.p || '')}</td></tr>`).join('');
+
+  const sel = (id, vals, cur, suffix) => `<select id="${id}">${vals.map(v => `<option value="${v}"${v === cur ? ' selected' : ''}>${v}${suffix}</option>`).join('')}</select>`;
+
+  app.innerHTML = `<div class="wrap parent">
+    <div class="ptop"><h1>👨‍👩‍👦 Ebeveyn Paneli</h1><button class="btn ghost sm" data-act="home">← Çocuk ekranı</button></div>
+
+    <div class="pcards">
+      <div class="pc"><small>Bugün</small><b>${td.q} soru</b><br><span>${pct(td.q ? td.c / td.q : null)} doğru · ${fmtDur(td.ms || 0)}</span></div>
+      <div class="pc"><small>Toplam soru</small><b>${all.q}</b><br><span>${all.lessons} ders</span></div>
+      <div class="pc"><small>Genel doğruluk</small><b>${pct(all.q ? all.c / all.q : null)}</b><br><span>${all.c} doğru</span></div>
+      <div class="pc"><small>Toplam süre</small><b>${fmtDur(all.ms)}</b><br><span>${activeDays} gün çalıştı</span></div>
+      <div class="pc"><small>Seri</small><b>🔥 ${streakNow()} gün</b><br><span>⭐ ${S.stars} · 💎 ${S.xp}</span></div>
+    </div>
+
+    <div class="card"><h2>Son 14 gün</h2><div class="chart">${chart}</div>
+      <div class="legend"><span>Çubuk boyu = çözülen soru</span><span><i style="background:#58CC02"></i>%80+ doğru</span><span><i style="background:#FFC800"></i>%60–79</span><span><i style="background:#FF9600"></i>%60 altı</span></div></div>
+
+    <div class="card"><h2>Oyunlara göre durum</h2>
+      <div class="tw"><table class="tbl"><thead><tr><th>Oyun</th><th>Seviye</th><th>İlerleme</th><th>Soru</th><th>Doğruluk</th><th>Son 7 gün</th><th>Ort. süre</th></tr></thead>
+      <tbody>${rows.map(r => r.html).join('')}</tbody></table></div>
+      <p class="hint">${advice}</p>
+      <p class="hint">Seviye kuralı: her doğru cevap bir kutu doldurur, her yanlış bir kutu boşaltır. ${PROG_TO_LEVEL} kutu dolunca seviye atlar; art arda ${WRONG_TO_DROP} yanlışta bir seviye düşer. − / + ile seviyeyi elle değiştirebilirsiniz.</p></div>
+
+    <div class="card"><h2>Seviyelerde ne soruluyor?</h2>${info}</div>
+
+    <div class="card"><h2>Seviye değişimleri</h2>${events ? `<div class="tw"><table class="tbl"><tbody>${events}</tbody></table></div>` : '<p class="hint">Henüz seviye değişimi yok.</p>'}</div>
+
+    <div class="card"><h2>Son yanlışlar</h2>${wrongs ? `<div class="tw"><table class="tbl"><thead><tr><th>Zaman</th><th>Oyun</th><th>Sev.</th><th>Süre</th><th>Soru</th></tr></thead><tbody>${wrongs}</tbody></table></div>` : '<p class="hint">Henüz yanlış cevap yok.</p>'}</div>
+
+    <div class="card"><h2>Ayarlar</h2>
+      <div class="sgrid">
+        <label class="field">Çocuğun adı<input id="set-name" maxlength="20" value="${esc(S.profile.name)}"></label>
+        <label class="field">Bir dersteki soru sayısı${sel('set-len', [5,8,10,12,15], S.settings.lessonLen, ' soru')}</label>
+        <label class="field">Günlük hedef${sel('set-goal', [1,2,3,4,5], S.settings.dailyGoal, ' ders')}</label>
+        <label class="field">Yeni şifre (boş bırakılırsa değişmez)<input id="set-pin" inputmode="numeric" maxlength="4" placeholder="4 rakam"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="set-tts"${S.settings.tts ? ' checked' : ''}> Soruları sesli oku</label>
+      <label class="chk"><input type="checkbox" id="set-sfx"${S.settings.sfx ? ' checked' : ''}> Ses efektleri</label>
+      <button class="btn blue" data-act="savesettings">Kaydet</button><span class="ok-msg" id="set-msg">${msg ? esc(msg) : ''}</span></div>
+
+    <div class="card"><h2>Rapor ve veri</h2>
+      ${storageWarn()}
+      <div id="installTip">${installTip()}</div>
+      <p class="hint">Bütün bilgiler yalnızca bu cihazda, bu uygulamanın içinde saklanır; internete gönderilmez. Uygulama silinirse ya da tarayıcı verisi temizlenirse kaybolur, bu yüzden arada bir yedek alın.
+        Son yedek: <b>${S.lastBackup ? fmtDT(S.lastBackup) : 'hiç alınmadı'}</b></p>
+      <div class="brow">
+        <button class="btn blue sm" data-act="sharereport">📤 Özet raporu gönder</button>
+        <button class="btn ghost sm" data-act="exportjson">⬇ Yedek al</button>
+        <button class="btn ghost sm" data-act="importjson">⬆ Yedek yükle</button>
+        <button class="btn ghost sm" data-act="exportcsv">📊 Cevap dökümü (Excel/CSV)</button>
+        <button class="btn ghost sm" data-act="reset" style="color:var(--red-d)">🗑 İlerlemeyi sıfırla</button>
+      </div><p class="ok-msg" id="rep-msg" style="margin:10px 0 0"></p><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  </div>`;
+  window.scrollTo(0, 0);
+  document.getElementById('impFile').addEventListener('change', importFile);
+}
+/* Tablette dosyalar "Paylaş" menüsüyle verilir (Dosyalar/Drive'a kaydet, WhatsApp, e-posta...); paylaşılamıyorsa ya da bilgisayarda indirilir */
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const IS_STANDALONE = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+/* Ana ekrana yükleme: Android/Chrome'da düğme, iPad'de yol tarifi */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installEvt = ev; refreshInstallTip(); });
+window.addEventListener('appinstalled', () => { installEvt = null; refreshInstallTip(); });
+function installTip(){
+  if(IS_STANDALONE || !/^https?:$/.test(location.protocol)) return '';
+  if(installEvt) return `<div class="tip">📲 Uygulamayı ana ekrana yükleyin: tam ekran açılır, internet olmadan da çalışır.<br><button class="btn blue sm" data-act="install">Ana ekrana yükle</button></div>`;
+  if(IS_IOS) return `<div class="tip">📲 Önce Safari'de <b>Paylaş → Ana Ekrana Ekle</b> deyin ve kurulumu Ana Ekran'daki simgeden açınca yapın. Safari'de yapılan kayıt Ana Ekran uygulamasına geçmez.</div>`;
+  if(IS_ANDROID) return `<div class="tip">📲 Chrome menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b> deyin: tam ekran açılır, internet olmadan da çalışır.</div>`;
+  return '';
+}
+function refreshInstallTip(){ const el = document.getElementById('installTip'); if(el) el.innerHTML = installTip(); }
+
+async function download(name, text, type){
+  if((IS_IOS || IS_ANDROID) && navigator.canShare){
+    try {
+      const file = new File([text], name, {type});
+      if(navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return true; }
+    } catch(e){ if(e && e.name === 'AbortError') return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  return true;
+}
+/* Ebeveynin kendi telefonuna gönderebileceği kısa metin rapor */
+function reportText(){
+  const week = Date.now() - 7 * 864e5, td = S.days[dayKey()] || {q:0, c:0, ms:0};
+  let wq = 0, wc = 0, wms = 0, wd = 0;
+  for(let i = 0; i < 7; i++){ const v = S.days[dayKey(dayOffset(-i))]; if(v && v.q){ wq += v.q; wc += v.c; wms += v.ms || 0; wd++; } }
+  const d = new Date(), lines = [
+    `BİLSEM Kaşif – ${S.profile.name} – ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`,
+    `Bugün: ${td.q} soru, ${pct(td.q ? td.c / td.q : null)} doğru, ${fmtDur(td.ms || 0)}`,
+    `Son 7 gün: ${wq} soru, ${pct(wq ? wc / wq : null)} doğru, ${fmtDur(wms)}, ${wd} gün çalıştı`,
+    `Seri: ${streakNow()} gün`, '', 'Oyunlar (seviye · son 7 gün):'
+  ];
+  MODULES.forEach(m => { const W = modStats(m.id, week); lines.push(`• ${m.name}: Seviye ${S.modules[m.id].level} · ${pct(W.acc)} (${W.n} soru)`); });
+  return lines.join('\n');
+}
+function importFile(ev){
+  const f = ev.target.files && ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const o = JSON.parse(r.result);
+      if(!o || !o.modules || !o.profile) throw new Error('biçim');
+      if(!confirm('Bu yedek, şu anki ilerlemenin yerine geçecek. Devam edilsin mi?')) return;
+      S = migrate(o); save(); renderParent('Yedek yüklendi.');
+    } catch(e){ alert('Bu dosya geçerli bir yedek değil.'); }
+  };
+  r.readAsText(f);
+}
+
+/* ---------- Olaylar ---------- */
+const ACT = {
+  setup(){
+    const name = document.getElementById('su-name').value.trim(), pin = document.getElementById('su-pin').value.trim(), err = document.getElementById('su-err');
+    if(!name){ err.textContent = 'Lütfen çocuğun adını yazın.'; return; }
+    if(!/^\d{4}$/.test(pin)){ err.textContent = 'Şifre 4 rakam olmalı.'; return; }
+    S = fresh(); S.profile.name = name; S.profile.pin = pin; save(); renderHome();
+  },
+  start(el){ startLesson(el.dataset.mode); },
+  opt(el){ answer(+el.dataset.i); },
+  next(){ if(Lsn && Lsn.answered){ Lsn.idx++; nextQ(); } },
+  quit(){ quitLesson(); },
+  speak(){ if(Lsn && Lsn.q) speak(Lsn.q.prompt, true); },
+  home(){ popNav(); renderHome(); },
+  install(){
+    if(!installEvt) return;
+    installEvt.prompt();
+    installEvt.userChoice.then(() => { installEvt = null; refreshInstallTip(); }, () => {});
+  },
+  parent(){ openPin(); },
+  pinkey(el){ pinKey(el.dataset.k); },
+  lvl(el){
+    const st = S.modules[el.dataset.m], to = Math.max(1, Math.min(MAX_LEVEL, st.level + (+el.dataset.d)));
+    if(to === st.level) return;
+    S.events.push({t:Date.now(), m:el.dataset.m, from:st.level, to, manual:1});
+    st.level = to; st.prog = 0; st.wrong = 0; save(); renderParent();
+  },
+  savesettings(){
+    const name = document.getElementById('set-name').value.trim(), pin = document.getElementById('set-pin').value.trim();
+    if(pin && !/^\d{4}$/.test(pin)){ document.getElementById('set-msg').textContent = 'Şifre 4 rakam olmalı.'; return; }
+    if(name) S.profile.name = name;
+    if(pin) S.profile.pin = pin;
+    S.settings.lessonLen = +document.getElementById('set-len').value;
+    S.settings.dailyGoal = +document.getElementById('set-goal').value;
+    S.settings.tts = document.getElementById('set-tts').checked;
+    S.settings.sfx = document.getElementById('set-sfx').checked;
+    save(); renderParent('Kaydedildi ✓');
+  },
+  exportjson(){
+    download('bilsem-kasif-yedek-' + dayKey() + '.json', JSON.stringify(S), 'application/json')
+      .then(ok => { if(ok){ S.lastBackup = Date.now(); save(); renderParent(); } });
+  },
+  sharereport(){
+    const text = reportText(), done = m => { const el = document.getElementById('rep-msg'); if(el) el.textContent = m; };
+    if(navigator.share && (IS_IOS || IS_ANDROID)) navigator.share({text}).catch(() => {});
+    else if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done('Rapor kopyalandı ✓'), () => done('Kopyalanamadı.'));
+    else done('Bu tarayıcı paylaşımı desteklemiyor.');
+  },
+  exportcsv(){
+    const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+    const lines = ['tarih;saat;oyun;seviye;dogru;sure_sn;soru'].concat(S.log.map(e => {
+      const d = new Date(e.t);
+      return [dayKey(d), String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), q(MOD[e.m] ? MOD[e.m].name : e.m), e.l, e.ok, (e.ms / 1000).toFixed(1).replace('.', ','), q(e.p)].join(';');
+    }));
+    download('bilsem-kasif-cevaplar-' + dayKey() + '.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+  },
+  importjson(){ document.getElementById('impFile').click(); },
+  reset(){
+    if(!confirm('Tüm ilerleme (seviyeler, puanlar, kayıtlar) silinecek. Emin misiniz?')) return;
+    const keep = {profile:S.profile, settings:S.settings};
+    S = fresh(); S.profile = keep.profile; S.settings = keep.settings; save(); renderParent('İlerleme sıfırlandı.');
+  }
+};
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if(!el) return;
+  const fn = ACT[el.dataset.act]; if(fn) fn(el);
+});
+
+document.addEventListener('gesturestart', ev => ev.preventDefault());   // iPad'de iki parmakla yakınlaştırmayı kapat
+
+/* İnternet adresinden açıldıysa: çevrimdışı çalışma + verinin kalıcı tutulmasını iste */
+if('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+if(S && S.profile.name && S.profile.pin) renderHome(); else renderSetup();
+</script>
+</body>
+</html>
