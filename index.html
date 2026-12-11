@@ -944,7 +944,7 @@ function getCtx(){
 /* Kayıtlı ses paketi (ses/*.mp3). Cümle pakette varsa kayıtlı ses çalınır, yoksa ya da dosya
    gelmezse tabletin kendi sesi okur. Çalma WebAudio ile yapılır (iPad Safari'de önbellekten
    <audio> çalmak sorun çıkarabiliyor). Dosyalar açılışta bir kez indirilir, sw.js saklar. */
-const VOICE_PACK = false;   // ses/ klasörü dolunca true yapılır
+const VOICE_PACK = true;    // ses/ klasöründeki ElevenLabs kayıtları (Deniz, v4)
 const VOICE = {             // id -> cümle (ses/cumleler.json ile aynı)
   'soru01':"Sırada hangisi gelmeli?",
   'soru02':"Soru işaretinin yerine hangisi gelmeli?",
