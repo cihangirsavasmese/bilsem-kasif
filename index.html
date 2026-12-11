@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>BİLSEM Kaşif</title>
+<title>Kaşif</title>
 <style>
 :root{
   --green:#58CC02; --green-d:#46A302; --blue:#1CB0F6; --blue-d:#1899D6;
@@ -209,6 +209,35 @@ details summary{cursor:pointer;font-weight:900;padding:6px 0}
 .chk input{width:22px;height:22px}
 .brow{display:flex;flex-wrap:wrap;gap:10px}
 .ok-msg{color:var(--green-d);font-weight:800;margin-left:10px}
+
+/* Yeni oyunlar: eksik parça, gölge, benzerini bul */
+.bigfig.xl{--bz:clamp(220px,50vw,330px)}
+.ana{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.pair{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px}
+.ana .cell{--cz:clamp(76px,15vw,112px)}
+.arr{font-size:30px;font-weight:900;color:var(--muted)}
+
+/* Hızlı Tur */
+.btn.orange{background:var(--orange);box-shadow:0 5px 0 #CC7A00}
+.btn.orange:active{box-shadow:0 1px 0 #CC7A00}
+.home-tur{margin-top:14px}
+.turdone{margin-top:14px;text-align:center;font-weight:900;color:var(--muted);background:#fff;border:2px dashed var(--line);border-radius:22px;padding:16px;font-size:18px}
+.opt.sel{border-color:var(--blue);background:#E8F6FE;box-shadow:0 0 0 4px rgba(28,176,246,.35)}
+.cd{min-width:44px;text-align:right;font-size:30px;font-weight:900;color:var(--red-d)}
+.lesson.tur .timer{max-width:none;margin:2px 0 10px}
+.turfoot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px;min-height:70px}
+.turfoot p{margin:0;font-weight:800;color:var(--muted)}
+.rules{display:flex;flex-direction:column;gap:12px;margin:18px 0 24px;text-align:left}
+.rule{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.rule span{font-size:34px}
+.rule p{margin:0;font-weight:800;font-size:18px;line-height:1.35}
+.chest{font-size:120px;cursor:pointer;display:inline-block;animation:wob 1.2s infinite;border:0;background:none;padding:0}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.rdots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.rdot{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#fff;border:2px solid var(--line)}
+.rdot.ok{background:#D7FFB8;border-color:var(--green)}
+.rdot.bad{background:#FFDFE0;border-color:var(--red)}
+.rdot.late{background:#FFF4D6;border-color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -322,7 +351,8 @@ function randPoly(k){
   return set;
 }
 function svgPoly(p){
-  const rects = p.cells.map(([x, y]) => `<rect x="${8 + x * 28}" y="${8 + y * 28}" width="28" height="28" fill="${COLORS[p.color]}" stroke="${DARK[p.color]}" stroke-width="2.5" stroke-linejoin="round"/>`).join('');
+  const fill = p.dark ? SHADE : COLORS[p.color], line = p.dark ? SHADE : DARK[p.color];
+  const rects = p.cells.map(([x, y]) => `<rect x="${8 + x * 28}" y="${8 + y * 28}" width="28" height="28" fill="${fill}" stroke="${line}" stroke-width="2.5" stroke-linejoin="round"/>`).join('');
   return `<svg class="ic" viewBox="0 0 100 100"><g transform="translate(50 50) rotate(${p.rot}) ${p.mir ? 'scale(-1 1)' : ''} translate(-50 -50)">${rects}</g></svg>`;
 }
 
@@ -358,7 +388,7 @@ function genPattern(L){
     const byColor = rnd(2) === 0, A = mk({s:sh[0], c:co[0]});
     const B = byColor ? mk({s:sh[0], c:co[1]}) : mk({s:sh[1], c:co[0]});
     for(let i = 0; i < 6; i++) seq.push(i % 2 ? B : A);
-    hide = 5; count = 3;
+    hide = 5;
     extra = [byColor ? mk({s:sh[0], c:co[2]}) : mk({s:sh[2], c:co[0]})];
   } else if(L === 2){
     const same = rnd(3) === 0, unit = [0,1,2].map(i => mk({s:sh[i], c:same ? co[0] : co[i]})), len = 6 + rnd(3);
@@ -424,12 +454,12 @@ function genOdd(L){
   if(L <= 1){ base = mk({s, c}); odd = mk({s, c:pick(CKEYS.filter(x => x !== c))}); }
   else if(L === 2){ base = mk({s, c}); odd = mk({s:pick(BASIC.filter(x => x !== s)), c}); }
   else if(L === 3){
-    n = 5; const v = rnd(3);
+    const v = rnd(3);
     if(v === 0){ base = mk({s, c}); odd = mk({s, c, z:.55}); }
     else if(v === 1){ base = mk({s, c}); odd = mk({s, c, f:'outline'}); }
     else { base = mk({s, c, f:'outline'}); odd = mk({s, c}); }
   } else if(L === 4){
-    n = 5; const s2 = pick(['arrow','ell','ell']), r0 = pick([0,90,180,270]);
+    const s2 = pick(['arrow','ell','ell']), r0 = pick([0,90,180,270]);
     base = mk({s:s2, c, r:r0});
     odd = (s2 === 'ell' && rnd(2)) ? mk({s:s2, c, r:r0, m:1}) : mk({s:s2, c, r:norm(r0 + pick([90,180,270]))});
   } else {
@@ -448,7 +478,7 @@ function genMatrix(L){
   let N = 3, cell, miss, extra = [], count = 4;
   if(L <= 1){
     N = 2; const A = mk({s:sh[0], c:co[0]}), B = mk({s:sh[1], c:co[1]});
-    cell = r => r === 0 ? A : B; miss = 3; count = 3;
+    cell = r => r === 0 ? A : B; miss = 3;
     extra = [A, mk({s:sh[2], c:co[2]}), mk({s:sh[1], c:co[0]})];
   } else if(L === 2){
     N = 2; cell = (r, c) => mk({s:sh[c], c:co[r]}); miss = rnd(4);
@@ -487,7 +517,7 @@ function genNumber(L){
   let prompt, stem, ans, count = 4, extra = [];
   if(L <= 1){
     const n = 1 + rnd(5), s = pick(BASIC), c = pick(CKEYS);
-    stem = flowHTML(range(n).map(() => mk({s, c}))); prompt = `Kaç tane ${SNAME[s]} var?`; ans = n; count = 3;
+    stem = flowHTML(range(n).map(() => mk({s, c}))); prompt = `Kaç tane ${SNAME[s]} var?`; ans = n;
   } else if(L === 2){
     const s = pick(BASIC), c = pick(CKEYS), k = 2 + rnd(5), total = Math.max(k + 3, 8 + rnd(4));
     const items = range(k).map(() => mk({s, c}));
@@ -554,20 +584,20 @@ function genMemory(L){
     BASIC.forEach(s => CKEYS.forEach(c => { const it = mk({s, c}); if(!seen.has(ikey(it))) pool.push(it); }));
     pool = shuffle(pool);
     if(L === 2){ const sim = x => items.some(i => i.s === x.s || i.c === x.c) ? 1 : 0; pool.sort((a, b) => sim(b) - sim(a)); pool = shuffle(pool.slice(0, 12)).concat(pool.slice(12)); }
-    const f = finish(pick(items), pool, L <= 1 ? 3 : 4, ikey);
+    const f = finish(pick(items), pool, 4, ikey);
     return {prompt:'Hangisini gördün?', stem:'', big:true, opts:f.opts.map(svgItem), answer:f.answer,
             memo:{html:`<div class="row memo">${items.map(it => `<div class="cell">${svgItem(it)}</div>`).join('')}</div>`, ms:L <= 1 ? 3000 : 4000}};
   }
   if(L === 4){
     const shs = sample(BASIC, 3), cos = sample(CKEYS, 3), items = shs.map((s, i) => mk({s, c:cos[i]}));
-    const f = finish([0,1,2], shuffle([[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]), 3, p => p.join(''));
+    const f = finish([0,1,2], shuffle([[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]), 4, p => p.join(''));
     return {prompt:'Hangisi aynı sıradaydı?', stem:'', wide:true,
             opts:f.opts.map(p => `<span class="mini">${p.map(i => svgItem(items[i])).join('')}</span>`), answer:f.answer,
             memo:{html:`<div class="row memo">${items.map(it => `<div class="cell">${svgItem(it)}</div>`).join('')}</div>`, ms:5000}};
   }
   const k = L === 3 ? 3 : 4, color = pick(CKEYS), cells = Array(9).fill(null);
   sample(range(9), k).forEach(i => cells[i] = color);
-  const f = finish(cells, range(40).map(() => moveOne(cells)), L === 3 ? 3 : 4, gkey);
+  const f = finish(cells, range(40).map(() => moveOne(cells)), 4, gkey);
   return {prompt:'Aynı kareler hangisinde boyalıydı?', stem:'', big:true, opts:f.opts.map(c => svgGrid(c, 3)), answer:f.answer,
           memo:{html:`<div class="bigfig">${svgGrid(cells, 3)}</div>`, ms:L === 3 ? 4000 : 5000}};
 }
@@ -587,7 +617,7 @@ function genMatch(L){
   if(L <= 1){
     const s = pick(BASIC), c = pick(CKEYS), t = mk({s, c});
     const os = () => pick(BASIC.filter(x => x !== s)), oc = () => pick(CKEYS.filter(x => x !== c));
-    const f = finish(t, shuffle([mk({s, c:oc()}), mk({s:os(), c}), mk({s:os(), c:oc()})]).concat(muts(t)), 3, ikey);
+    const f = finish(t, shuffle([mk({s, c:oc()}), mk({s:os(), c}), mk({s:os(), c:oc()})]).concat(muts(t)), 4, ikey);
     return {prompt:'Hangisi tıpatıp aynısı?', stem:target(svgItem(t)), opts:f.opts.map(svgItem), answer:f.answer};
   }
   if(L === 2){
@@ -634,6 +664,183 @@ function genMatch(L){
   return {prompt:'Hangisi bu şeklin döndürülmüş hali?', stem:target(svgPoly(P(base, 0, 0))), opts:f.opts.map(svgPoly), answer:f.answer};
 }
 
+/* EKSİK PARÇA (parça-bütün): desenden 2×2'lik bir parça kesilir, doğru parça seçilir */
+function svgTiles(cells, N, hole){
+  const g = 3, cs = (100 - g * (N + 1)) / N; let out = '';
+  for(let i = 0; i < N * N; i++){
+    const r = Math.floor(i / N), c = i % N;
+    if(hole && r >= hole.r && r < hole.r + 2 && c >= hole.c && c < hole.c + 2) continue;
+    const x = g + c * (cs + g), y = g + r * (cs + g), v = cells[i], at = `x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cs.toFixed(1)}" height="${cs.toFixed(1)}" rx="3"`;
+    if(typeof v === 'string') out += `<rect ${at} fill="${COLORS[v]}" stroke="${DARK[v]}" stroke-width="1.2"/>`;
+    else out += `<rect ${at} fill="#fff"/><g transform="translate(${(x + cs / 2).toFixed(1)} ${(y + cs / 2).toFixed(1)}) scale(${(cs * .8 / 100).toFixed(3)}) translate(-50 -50)">${itemG(v)}</g>`;
+  }
+  if(hole){
+    const x = g + hole.c * (cs + g), y = g + hole.r * (cs + g), w = 2 * cs + g;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="4" fill="#E8F6FE" stroke="#1CB0F6" stroke-width="1.6" stroke-dasharray="4 3"/>` +
+           `<text x="${(x + w / 2).toFixed(1)}" y="${(y + w / 2).toFixed(1)}" font-size="${(w * .55).toFixed(1)}" font-weight="900" fill="#1CB0F6" text-anchor="middle" dominant-baseline="central">?</text>`;
+  }
+  return `<svg class="ic" viewBox="0 0 100 100"><rect width="100" height="100" rx="6" fill="#CBD5E1"/>${out}</svg>`;
+}
+const ckey = v => typeof v === 'string' ? v : ikey(v);
+const bkey = b => b.map(ckey).join(',');
+function genPart(L){
+  const pal = sample(CKEYS, 3), sh = sample(BASIC, 3);
+  let N, f, holeOk = () => true, traps;
+  if(L <= 1){
+    N = 4; const v = rnd(3);
+    f = v === 0 ? (r, c) => pal[r % 2] : v === 1 ? (r, c) => pal[c % 2] : (r, c) => pal[Math.floor(c / 2) % 2];
+    traps = ['mirH','tr','one','other'];
+  } else if(L === 2){
+    N = 5; const v = rnd(2);
+    f = v === 0 ? (r, c) => pal[(r + c) % 2] : (r, c) => pal[r % 3];
+    traps = ['mirH','tr','one','other'];
+  } else if(L === 3){
+    N = 6; const v = rnd(3);
+    f = v === 0 ? (r, c) => pal[(r + c) % 3] : v === 1 ? (r, c) => pal[(r + 6 - c) % 3] : (r, c) => pal[Math.min(r, c, 5 - r, 5 - c) % 3];
+    traps = ['mirH','mirV','rot','one','other'];
+  } else if(L === 4){
+    // Aynalı resim: sol yarı rastgele, sağ yarı onun aynası. Boşluk sağ yarıda.
+    N = 6; const left = range(6).map(() => range(3).map(() => pick(pal)));
+    const lr = rnd(2) === 0;
+    f = lr ? (r, c) => left[r][c < 3 ? c : 5 - c] : (r, c) => left[c][r < 3 ? r : 5 - r];
+    holeOk = h => lr ? h.c >= 3 : h.r >= 3;
+    traps = [lr ? 'mirH' : 'mirV', 'one', 'rot', 'other'];
+  } else {
+    // Şekilli desen: iki kural birden (şekil köşegen boyunca, renk satıra göre)
+    N = 4; const co = sample(CKEYS, 2);
+    f = (r, c) => mk({s:sh[(r + c) % 3], c:co[r % 2]});
+    traps = ['tr','mirH','one','other','one'];
+  }
+  const cells = []; for(let r = 0; r < N; r++) for(let c = 0; c < N; c++) cells.push(f(r, c));
+  const blk = (r0, c0) => [cells[r0 * N + c0], cells[r0 * N + c0 + 1], cells[(r0 + 1) * N + c0], cells[(r0 + 1) * N + c0 + 1]];
+  let hole, correct;
+  for(let t = 0; t < 40; t++){
+    hole = {r:rnd(N - 1), c:rnd(N - 1)};
+    if(!holeOk(hole)) continue;
+    correct = blk(hole.r, hole.c);
+    if(new Set(correct.map(ckey)).size > 1) break;
+  }
+  const other1 = v => typeof v === 'string' ? pick(CKEYS.filter(x => x !== v)) : (rnd(2) ? Object.assign({}, v, {s:pick(BASIC.filter(x => x !== v.s))}) : Object.assign({}, v, {c:pick(CKEYS.filter(x => x !== v.c))}));
+  const T = {
+    mirH: b => [b[1], b[0], b[3], b[2]], mirV: b => [b[2], b[3], b[0], b[1]],
+    rot: b => [b[2], b[0], b[3], b[1]], tr: b => [b[0], b[2], b[1], b[3]],
+    one: b => { const x = b.slice(), i = rnd(4); x[i] = other1(x[i]); return x; },
+    other: () => blk(rnd(N - 1), rnd(N - 1))
+  };
+  const cands = traps.map(k => T[k](correct)).concat(range(30).map(() => T[pick(['one','other','rot','mirV','mirH'])](correct)));
+  const fin = finish(correct, cands, 4, bkey);
+  return {prompt:'Boşluğa hangi parça gelmeli?', stem:`<div class="bigfig xl">${svgTiles(cells, N, hole)}</div>`, big:true,
+          opts:fin.opts.map(b => svgTiles(b, 2, null)), answer:fin.answer};
+}
+
+/* GÖLGE: karartılmış resmin aslı seçilir */
+const SHADE = '#2F3542';
+const SIM = {circle:'hexagon', hexagon:'circle', square:'diamond', diamond:'square', star:'cross', cross:'star', heart:'circle', triangle:'diamond'};
+function svgParts(parts, dark){
+  const xs = parts.map(p => p.x), ys = parts.map(p => p.y);
+  const ox = (2 - Math.min(...xs) - Math.max(...xs)) / 2 * 32, oy = (2 - Math.min(...ys) - Math.max(...ys)) / 2 * 32;
+  const g = parts.map(p => {
+    const k = p.k || .42, cx = 18 + p.x * 32 + ox, cy = 18 + p.y * 32 + oy;
+    return `<g transform="translate(${cx} ${cy}) scale(${k}) translate(-50 -50)">${dark ? shapeEl(p.s, SHADE, SHADE, 4) : shapeEl(p.s, COLORS[p.c], DARK[p.c], 4)}</g>`;
+  }).join('');
+  return `<svg class="ic" viewBox="0 0 100 100">${g}</svg>`;
+}
+function partsKey(ps){
+  const mx = Math.min(...ps.map(p => p.x)), my = Math.min(...ps.map(p => p.y));
+  return ps.map(p => (p.x - mx) + '' + (p.y - my) + p.s).sort().join(';');
+}
+function genShadow(L){
+  const prompt = 'Bu gölge hangisinin?', box = h => `<div class="target">${h}</div>`;
+  if(L <= 1){
+    const s = pick(BASIC), c = pick(CKEYS), one = x => [{s:x, c, x:1, y:1, k:.9}];
+    const others = [SIM[s]].concat(shuffle(BASIC.filter(x => x !== s && x !== SIM[s])));
+    const fin = finish(s, others, 4, String);
+    return {prompt, stem:box(svgParts(one(s), true)), big:true, opts:fin.opts.map(x => svgParts(one(x), false)), answer:fin.answer};
+  }
+  if(L === 2){
+    let base, keys;
+    for(;;){ base = randPoly(4); if(base.length < 4) continue; keys = new Set([0,90,180,270].map(r => pkey(xform(base, r, 0)))); if(keys.size > 1) break; }
+    const color = pick(CKEYS), P = (cells, rot, mir) => ({cells, rot, mir, color}), key = p => pkey(xform(p.cells, p.rot, p.mir));
+    const correct = P(base, 0, 0), cands = shuffle([P(base, 0, 1), P(base, 90, 0), P(base, 180, 0), P(base, 270, 0), P(base, 90, 1)]);
+    for(let i = 0; i < 20; i++){ const o = randPoly(4); if(o.length === 4) cands.push(P(o, 0, 0)); }
+    const fin = finish(correct, cands, 4, key);
+    return {prompt, stem:box(svgPoly({cells:base, rot:0, mir:0, dark:true})), big:true, opts:fin.opts.map(svgPoly), answer:fin.answer};
+  }
+  // 2, 3 ya da 4 şekilden oluşan resim
+  const k = L === 3 ? 2 : L === 4 ? 3 : 4, cos = sample(CKEYS, k);
+  let parts;
+  for(;;){
+    const pos = randPoly(k); if(pos.length < k) continue;
+    const shs = sample(BASIC, k);
+    parts = pos.map(([x, y], i) => ({x, y, s:shs[i], c:cos[i]}));
+    if(k < 3 || partsKey(parts.map(p => Object.assign({}, p, {x:2 - p.x}))) !== partsKey(parts)) break;
+  }
+  const cp = () => parts.map(p => Object.assign({}, p));
+  const V = {
+    sim: () => { const x = cp(), p = pick(x); p.s = SIM[p.s]; return x; },
+    shape: () => { const x = cp(), p = pick(x); p.s = pick(BASIC.filter(s => s !== p.s)); return x; },
+    swap: () => { const x = cp(), [a, b] = sample(range(k), 2); [x[a].s, x[b].s] = [x[b].s, x[a].s]; return x; },
+    move: () => {
+      const x = cp(), p = pick(x), free = [];
+      for(let gx = 0; gx < 3; gx++) for(let gy = 0; gy < 3; gy++) if(!x.some(q => q.x === gx && q.y === gy) && x.some(q => q !== p && Math.abs(q.x - gx) + Math.abs(q.y - gy) === 1)) free.push([gx, gy]);
+      if(free.length){ const [gx, gy] = pick(free); p.x = gx; p.y = gy; }
+      return x;
+    },
+    mirror: () => cp().map(p => Object.assign(p, {x:2 - p.x}))
+  };
+  const order = L === 3 ? ['swap','sim','move','shape'] : L === 4 ? ['mirror','sim','swap','move'] : ['sim','mirror','move','swap'];
+  const cands = order.map(n => V[n]()).concat(range(30).map(() => V[pick(['sim','shape','swap','move'])]()));
+  const fin = finish(parts, cands, 4, partsKey);
+  return {prompt, stem:box(svgParts(parts, true)), big:true, opts:fin.opts.map(p => svgParts(p, false)), answer:fin.answer};
+}
+
+/* BENZERİNİ BUL (analoji): A → B ise C → ? */
+function genAnalogy(L){
+  const [s1, s2] = sample(BASIC, 2), [c1, c2, c3] = sample(CKEYS, 3);
+  const TF = {
+    color: it => Object.assign({}, it, {c:c2}),
+    fill:  it => Object.assign({}, it, {f:it.f === 'outline' ? 'solid' : 'outline'}),
+    size:  it => Object.assign({}, it, {z:it.z === 1 ? .55 : 1}),
+    count: it => Object.assign({}, it, {n:it.n + 1}),
+  };
+  let A, C, steps, wrong = [];
+  if(L <= 2){
+    const t = L <= 1 ? pick(['color','fill']) : pick(['size','count']);
+    A = mk({s:s1, c:c1, n:t === 'count' ? 1 + rnd(3) : 1}); C = mk({s:s2, c:c1, n:A.n});
+    steps = [TF[t]];
+    wrong = [Object.assign({}, C, {c:c3}), TF.fill(C), TF.size(C), Object.assign({}, C, {n:C.n + 2})];
+  } else if(L === 3){
+    const sA = pick(['arrow','ell']), d = pick([90,-90,180]), r0 = pick([0,90,180,270]), r1 = norm(r0 + pick([90,180,270]));
+    A = mk({s:sA, c:c1, r:r0}); C = mk({s:'ell', c:c2, r:r1});
+    if(sA === 'ell' && rnd(2)){
+      steps = [it => Object.assign({}, it, {m:it.m ? 0 : 1})];       // ayna
+      wrong = [90,180,270].map(x => Object.assign({}, C, {r:norm(r1 + x)}));
+    } else {
+      steps = [it => Object.assign({}, it, {r:norm(it.r + d)})];      // döndürme
+      wrong = [90,-90,180].filter(x => x !== d).map(x => Object.assign({}, C, {r:norm(r1 + x)})).concat([Object.assign({}, C, {m:1, r:norm(r1 + d)})]);
+    }
+  } else if(L === 4){
+    const pair = pick([['color','fill'],['color','size'],['color','count'],['fill','size'],['fill','count']]);
+    A = mk({s:s1, c:c1}); C = mk({s:s2, c:c1});
+    steps = pair.map(t => TF[t]);
+    wrong = [TF[pair[0]](C), TF[pair[1]](C), Object.assign({}, steps.reduce((x, s) => s(x), C), {c:c3})];
+  } else {
+    const d = pick([90,-90,180]), r0 = pick([0,90,180,270]), r1 = norm(r0 + pick([90,180,270])), t = pick(['color','fill']);
+    A = mk({s:'arrow', c:c1, r:r0}); C = mk({s:'ell', c:c1, r:r1});
+    const rot = it => Object.assign({}, it, {r:norm(it.r + d)});
+    steps = [rot, TF[t]];
+    wrong = [rot(C), TF[t](C)].concat([90,-90,180].filter(x => x !== d).map(x => TF[t](Object.assign({}, C, {r:norm(r1 + x)}))));
+  }
+  const apply = it => steps.reduce((x, s) => s(x), it);
+  const B = apply(A), ans = apply(C);
+  const cands = shuffle(wrong).concat([C, B]).concat(muts(ans, {attrs:['c','s']}));
+  const fin = finish(ans, cands, 4, ikey);
+  const cell = it => `<div class="cell">${svgItem(it)}</div>`;
+  const stem = `<div class="ana"><div class="pair">${cell(A)}<span class="arr">➜</span>${cell(B)}</div>` +
+               `<div class="pair">${cell(C)}<span class="arr">➜</span><div class="cell q">?</div></div></div>`;
+  return {prompt:'Birinci nasıl değiştiyse ikinci de öyle değişsin. Hangisi gelmeli?', stem, opts:fin.opts.map(svgItem), answer:fin.answer};
+}
+
 /* Modül listesi */
 const MODULES = [
   {id:'oruntu', name:'Örüntü',      icon:'🧩', color:'#CE82FF', gen:genPattern,
@@ -647,7 +854,13 @@ const MODULES = [
   {id:'hafiza', name:'Hafıza',      icon:'🧠', color:'#FF4B4B', gen:genMemory,
    info:['2 şekli hatırla (3 sn)','3 şekli hatırla (4 sn, benzer çeldiriciler)','3×3 tabloda 3 karenin yeri (4 sn)','3 şeklin sırası (5 sn)','3×3 tabloda 4 karenin yeri (5 sn)']},
   {id:'esini',  name:'Eşini Bul',   icon:'👀', color:'#FFC800', gen:genMatch,
-   info:['Aynı şekli bul','İç içe şekillerde aynısını bul','2×2 renk deseninin aynısı','3×3 desenin aynısı','Döndürülmüş şekli bul (ayna görüntüsü tuzaklı)']}
+   info:['Aynı şekli bul','İç içe şekillerde aynısını bul','2×2 renk deseninin aynısı','3×3 desenin aynısı','Döndürülmüş şekli bul (ayna görüntüsü tuzaklı)']},
+  {id:'parca',  name:'Eksik Parça', icon:'🖼️', color:'#14B8A6', gen:genPart, boost:1.6,
+   info:['4×4 çizgili desende eksik 2×2 parça','5×5 dama ya da üç renkli çizgi deseni','6×6 çapraz ya da iç içe kare deseni','Aynalı (simetrik) resim: ters çevrilmiş parça tuzağı','Şekilli desen, iki kural birden: döndürülmüş parça tuzağı']},
+  {id:'golge',  name:'Gölge',       icon:'🌑', color:'#6366F1', gen:genShadow, boost:1.6,
+   info:['Tek şeklin gölgesi (benzer şekil çeldiricili)','Karelerden şekil: ayna ve döndürme tuzağı','İki şekilli resim','Üç şekilli resim, ayna tuzağı','Dört şekilli resim, benzer şekil tuzağı']},
+  {id:'analoji',name:'Benzerini Bul',icon:'🔗', color:'#EC4899', gen:genAnalogy, boost:1.6,
+   info:['Renk ya da dolu/boş değişimi','Boyut ya da sayı değişimi','Döndürme ya da ayna','İki değişim birden','Döndürme + bir değişim daha']}
 ];
 const MOD = Object.fromEntries(MODULES.map(m => [m.id, m]));
 const MAX_LEVEL = 5;        // her modülde 5 seviye
@@ -658,8 +871,8 @@ const WRONG_TO_DROP = 3;    // art arda bu kadar yanlışta bir seviye düşer
 const STORE_KEY = 'bilsemKasif.v1';
 function fresh(){
   const mods = {}; MODULES.forEach(m => mods[m.id] = {level:1, prog:0, wrong:0});
-  return {v:1, profile:{name:'', pin:'', created:Date.now()}, settings:{lessonLen:8, dailyGoal:2, tts:true, sfx:true},
-          modules:mods, xp:0, stars:0, days:{}, log:[], events:[], streak:{count:0, last:''}, lastBackup:0};
+  return {v:1, profile:{name:'', pin:'', created:Date.now()}, settings:{lessonLen:8, dailyGoal:2, tts:true, sfx:true, turOn:true, turSec:60, turLen:10},
+          modules:mods, xp:0, stars:0, days:{}, log:[], events:[], streak:{count:0, last:''}, lastBackup:0, tur:{last:'', history:[]}};
 }
 /* Tarayıcı kayda izin veriyor mu? (dosya önizlemesi gibi bazı açılış biçimlerinde vermez) */
 const STORAGE_OK = (() => { try { localStorage.setItem('__kasif_t', '1'); localStorage.removeItem('__kasif_t'); return true; } catch(e){ return false; } })();
@@ -673,6 +886,8 @@ function migrate(o){
   ['log','events'].forEach(k => { if(!Array.isArray(r[k])) r[k] = []; });
   if(!r.days || typeof r.days !== 'object') r.days = {};
   if(!r.streak) r.streak = {count:0, last:''};
+  r.tur = Object.assign({last:'', history:[]}, (o && o.tur) || {});
+  if(!Array.isArray(r.tur.history)) r.tur.history = [];
   return r;
 }
 function load(){ try { const s = localStorage.getItem(STORE_KEY); if(s) return migrate(JSON.parse(s)); } catch(e){} return null; }
@@ -711,8 +926,8 @@ function record(q, ok, ms){
 let trVoice = null;
 function loadVoices(){ try { trVoice = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)) || null; } catch(e){} }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-function speak(t, force){
-  if(!('speechSynthesis' in window) || !S || (!S.settings.tts && !force)) return;
+function ttsSay(t){
+  if(!('speechSynthesis' in window)) return;
   try {
     if(!trVoice) loadVoices();
     if(speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
@@ -720,11 +935,147 @@ function speak(t, force){
   } catch(e){}
 }
 let actx = null;
+function getCtx(){
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+  actx = actx || new AC(); if(actx.state === 'suspended') actx.resume();
+  return actx;
+}
+
+/* Kayıtlı ses paketi (ses/*.mp3). Cümle pakette varsa kayıtlı ses çalınır, yoksa ya da dosya
+   gelmezse tabletin kendi sesi okur. Çalma WebAudio ile yapılır (iPad Safari'de önbellekten
+   <audio> çalmak sorun çıkarabiliyor). Dosyalar açılışta bir kez indirilir, sw.js saklar. */
+const VOICE_PACK = false;   // ses/ klasörü dolunca true yapılır
+const VOICE = {             // id -> cümle (ses/cumleler.json ile aynı)
+  'soru01':"Sırada hangisi gelmeli?",
+  'soru02':"Soru işaretinin yerine hangisi gelmeli?",
+  'soru03':"Hangisi diğerlerinden farklı?",
+  'soru04':"Boş kutuya hangisi gelmeli?",
+  'soru05':"Sırada hangi sayı gelmeli?",
+  'soru06':"Soru işaretinin yerine hangi sayı gelmeli?",
+  'soru07':"Hepsi kaç tane eder?",
+  'soru08':"Soru işareti kaç olmalı?",
+  'soru09':"Hangisini gördün?",
+  'soru10':"Hangisi aynı sıradaydı?",
+  'soru11':"Aynı kareler hangisinde boyalıydı?",
+  'soru12':"Hangisi tıpatıp aynısı?",
+  'soru13':"Hangisi bu şeklin döndürülmüş hali?",
+  'soru14':"Boşluğa hangi parça gelmeli?",
+  'soru15':"Bu gölge hangisinin?",
+  'soru16':"Birinci nasıl değiştiyse ikinci de öyle değişsin. Hangisi gelmeli?",
+  'say-circle':"Kaç tane daire var?",
+  'say-square':"Kaç tane kare var?",
+  'say-triangle':"Kaç tane üçgen var?",
+  'say-star':"Kaç tane yıldız var?",
+  'say-diamond':"Kaç tane baklava dilimi var?",
+  'say-heart':"Kaç tane kalp var?",
+  'say-hexagon':"Kaç tane altıgen var?",
+  'say-cross':"Kaç tane artı var?",
+  'say-red-circle':"Kaç tane kırmızı daire var?",
+  'say-red-square':"Kaç tane kırmızı kare var?",
+  'say-red-triangle':"Kaç tane kırmızı üçgen var?",
+  'say-red-star':"Kaç tane kırmızı yıldız var?",
+  'say-red-diamond':"Kaç tane kırmızı baklava dilimi var?",
+  'say-red-heart':"Kaç tane kırmızı kalp var?",
+  'say-red-hexagon':"Kaç tane kırmızı altıgen var?",
+  'say-red-cross':"Kaç tane kırmızı artı var?",
+  'say-blue-circle':"Kaç tane mavi daire var?",
+  'say-blue-square':"Kaç tane mavi kare var?",
+  'say-blue-triangle':"Kaç tane mavi üçgen var?",
+  'say-blue-star':"Kaç tane mavi yıldız var?",
+  'say-blue-diamond':"Kaç tane mavi baklava dilimi var?",
+  'say-blue-heart':"Kaç tane mavi kalp var?",
+  'say-blue-hexagon':"Kaç tane mavi altıgen var?",
+  'say-blue-cross':"Kaç tane mavi artı var?",
+  'say-green-circle':"Kaç tane yeşil daire var?",
+  'say-green-square':"Kaç tane yeşil kare var?",
+  'say-green-triangle':"Kaç tane yeşil üçgen var?",
+  'say-green-star':"Kaç tane yeşil yıldız var?",
+  'say-green-diamond':"Kaç tane yeşil baklava dilimi var?",
+  'say-green-heart':"Kaç tane yeşil kalp var?",
+  'say-green-hexagon':"Kaç tane yeşil altıgen var?",
+  'say-green-cross':"Kaç tane yeşil artı var?",
+  'say-yellow-circle':"Kaç tane sarı daire var?",
+  'say-yellow-square':"Kaç tane sarı kare var?",
+  'say-yellow-triangle':"Kaç tane sarı üçgen var?",
+  'say-yellow-star':"Kaç tane sarı yıldız var?",
+  'say-yellow-diamond':"Kaç tane sarı baklava dilimi var?",
+  'say-yellow-heart':"Kaç tane sarı kalp var?",
+  'say-yellow-hexagon':"Kaç tane sarı altıgen var?",
+  'say-yellow-cross':"Kaç tane sarı artı var?",
+  'say-purple-circle':"Kaç tane mor daire var?",
+  'say-purple-square':"Kaç tane mor kare var?",
+  'say-purple-triangle':"Kaç tane mor üçgen var?",
+  'say-purple-star':"Kaç tane mor yıldız var?",
+  'say-purple-diamond':"Kaç tane mor baklava dilimi var?",
+  'say-purple-heart':"Kaç tane mor kalp var?",
+  'say-purple-hexagon':"Kaç tane mor altıgen var?",
+  'say-purple-cross':"Kaç tane mor artı var?",
+  'say-orange-circle':"Kaç tane turuncu daire var?",
+  'say-orange-square':"Kaç tane turuncu kare var?",
+  'say-orange-triangle':"Kaç tane turuncu üçgen var?",
+  'say-orange-star':"Kaç tane turuncu yıldız var?",
+  'say-orange-diamond':"Kaç tane turuncu baklava dilimi var?",
+  'say-orange-heart':"Kaç tane turuncu kalp var?",
+  'say-orange-hexagon':"Kaç tane turuncu altıgen var?",
+  'say-orange-cross':"Kaç tane turuncu artı var?",
+  'aferin1':"Harika!",
+  'aferin2':"Süpersin!",
+  'aferin3':"Aferin!",
+  'aferin4':"Çok iyi!",
+  'aferin5':"Mükemmel!",
+  'aferin6':"Bravo!",
+  'olsun1':"Olsun, doğrusu bu!",
+  'olsun2':"Az kaldı, doğrusu bu!",
+  'olsun3':"Bir dahakine yaparsın!",
+  'seviye':"Yeni seviyeye geçtin!",
+  'aklinda':"İyi bak, aklında tut!",
+  'dersbitti':"Tebrikler! Dersi bitirdin.",
+  'tur-giris':"Hızlı tur! Her sorunun bir kum saati var. Süre bitince sıradaki soru kendiliğinden gelir. Bir resme dokun. Fikrini değiştirirsen başka resme dokunabilirsin. Doğru mu yanlış mı, turun sonunda sandığı açınca görürsün!",
+  'sure-bitti':"Süre bitti! Doğrusu bu.",
+  'sure-bitti-isinma':"Süre bitti! Olsun, turda süre bitince sıradaki soru kendiliğinden gelir.",
+  'isinma-tamam':"Isınma tamam! Şimdi tur başlıyor. Cevapların sandıkta saklanacak.",
+  'tur-bitti':"Tur bitti! Sandığı açmak için dokun.",
+  'sandik':"Tebrikler! Sandık açıldı, bak neler çıktı!"
+};
+const VOICE_ID = Object.fromEntries(Object.entries(VOICE).map(([k, v]) => [v, k]));
+const vbuf = {};
+let vSrc = null, vToken = 0;
+function vfetch(id){
+  return vbuf[id] || (vbuf[id] = fetch('ses/' + id + '.mp3').then(r => {
+    if(!r.ok || !/audio|mpeg|octet/.test(r.headers.get('content-type') || '')) throw new Error('ses yok');
+    return r.arrayBuffer();
+  }).catch(e => { delete vbuf[id]; throw e; }));
+}
+const decodeAB = (ctx, ab) => new Promise((ok, no) => ctx.decodeAudioData(ab.slice(0), ok, no));
+function stopVoice(){
+  vToken++;
+  if(vSrc){ try { vSrc.stop(); } catch(e){} vSrc = null; }
+  try { if('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch(e){}
+}
+function speak(t, force){
+  if(!S || (!S.settings.tts && !force)) return;
+  const parts = Array.isArray(t) ? t : [t], ids = parts.map(p => VOICE_ID[p]);
+  stopVoice();
+  const my = vToken, ctx = VOICE_PACK && ids.every(Boolean) ? getCtx() : null;
+  if(!ctx) return ttsSay(parts.join(' '));
+  Promise.all(ids.map(id => vfetch(id).then(ab => decodeAB(ctx, ab)))).then(async bufs => {
+    for(const b of bufs){
+      if(my !== vToken) return;
+      await new Promise(done => { const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.onended = done; vSrc = s; s.start(); });
+    }
+  }).catch(() => { if(my === vToken) ttsSay(parts.join(' ')); });
+}
+function preloadVoices(){   // internetsizken de çalışsın diye hepsini bir kez indir
+  if(!VOICE_PACK) return;
+  const ids = Object.keys(VOICE); let i = 0;
+  const next = () => { if(i < ids.length) vfetch(ids[i++]).catch(() => {}).then(next); };
+  setTimeout(next, 3000);
+}
+
 function tone(freqs, dur, type){
   if(!S || !S.settings.sfx) return;
   try {
-    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
-    actx = actx || new AC(); if(actx.state === 'suspended') actx.resume();
+    if(!getCtx()) return;
     let t = actx.currentTime; dur = dur || .12;
     freqs.forEach(f => {
       const o = actx.createOscillator(), g = actx.createGain();
@@ -791,13 +1142,16 @@ function renderHome(){
       <div class="pbar"><i style="width:${Math.min(100, done / goal * 100)}%"></i></div>
     </section>
     <button class="btn big" data-act="start" data-mode="mixed">▶ Günün Dersi</button>
+    ${!S.settings.turOn ? '' : turToday() ? '<div class="turdone">⏳ Bugünkü Hızlı Tur tamam ✓ Yarın yeni sandık seni bekliyor!</div>'
+      : '<button class="btn big orange home-tur" data-act="start" data-mode="tur">⏳ Hızlı Tur 🎁</button>'}
     <div class="sect">Oyunlar</div>
     <div class="mods">${cards}</div>
   </div>`;
 }
 
 function startLesson(mode){
-  Lsn = {mode, idx:0, total:S.settings.lessonLen, correct:0, xp:0, start:Date.now(), levelUps:[], lastMod:null, timer:null, q:null, answered:false};
+  if(mode === 'tur') return startTur();
+  Lsn ={mode, idx:0, total:S.settings.lessonLen, correct:0, xp:0, start:Date.now(), levelUps:[], lastMod:null, timer:null, q:null, answered:false};
   pushNav();
   nextQ();
 }
@@ -805,7 +1159,7 @@ function chooseModule(){
   if(Lsn.mode !== 'mixed') return Lsn.mode;
   // Karışık derste zorlandığı modüller biraz daha sık gelir
   const pool = MODULES.filter(m => m.id !== Lsn.lastMod);
-  const w = pool.map(m => { const r = S.log.filter(e => e.m === m.id).slice(-20); const acc = r.length ? r.filter(e => e.ok).length / r.length : .6; return 1 + (1 - acc) * 2; });
+  const w = pool.map(m => { const r = S.log.filter(e => e.m === m.id).slice(-20); const acc = r.length ? r.filter(e => e.ok).length / r.length : .6; return (1 + (1 - acc) * 2) * (m.boost || 1); });
   let t = Math.random() * w.reduce((a, b) => a + b, 0);
   for(let i = 0; i < pool.length; i++){ t -= w[i]; if(t <= 0) return pool[i].id; }
   return pool[pool.length - 1].id;
@@ -834,6 +1188,7 @@ function showMemo(q){
   Lsn.timer = setTimeout(() => { if(Lsn){ Lsn.timer = null; showQ(q); } }, q.memo.ms);
 }
 function showQ(q){
+  if(Lsn.mode === 'tur') return turShowQ(q);
   app.innerHTML = lessonFrame(`<div class="prompt"><button class="iconbtn" data-act="speak" aria-label="Soruyu oku">🔊</button><span>${esc(q.prompt)}</span></div>
     ${q.stem ? `<div class="stem">${q.stem}</div>` : ''}
     <div class="opts${q.big ? ' big' : ''}">${q.opts.map((o, i) => `<button class="opt${q.wide ? ' wide' : ''}" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>`, q);
@@ -850,7 +1205,7 @@ function answer(i){
   const msg = ok ? pick(PRAISE) : pick(ENCOURAGE);
   if(ok) tone([660, 880]); else tone([300, 220], .18, 'triangle');
   if(res.up) setTimeout(() => tone([523, 659, 784, 1047], .12), 320);
-  speak(res.up ? msg + ' Yeni seviyeye geçtin!' : msg);
+  speak(res.up ? [msg, 'Yeni seviyeye geçtin!'] : msg);
   const sh = document.getElementById('sheet');
   sh.className = 'sheet show ' + (ok ? 'ok' : 'bad');
   sh.innerHTML = `<div class="sheet-in"><div><div class="fb">${ok ? '✅' : '👆'} ${msg}</div>
@@ -859,6 +1214,8 @@ function answer(i){
 }
 function leaveLesson(){
   if(Lsn.timer) clearTimeout(Lsn.timer);
+  if(Lsn.tick) clearInterval(Lsn.tick);
+  stopVoice();
   dayRec(dayKey()).ms += Date.now() - Lsn.start; save();
   Lsn = null;
 }
@@ -867,10 +1224,14 @@ function quitLesson(){
   if(!confirm('Dersten çıkmak istiyor musun?')) return;
   leaveLesson(); popNav(); renderHome();
 }
-function finishLesson(){
+/* Ders ya da tur bitince: süre, günlük ders sayısı ve seri */
+function markDone(ms){
   const t = dayKey(), d = dayRec(t);
-  d.ms += Date.now() - Lsn.start; d.lessons++;
+  d.ms += ms; d.lessons++;
   if(S.streak.last !== t){ S.streak.count = S.streak.last === dayKey(dayOffset(-1)) ? S.streak.count + 1 : 1; S.streak.last = t; }
+}
+function finishLesson(){
+  markDone(Date.now() - Lsn.start);
   const acc = Lsn.correct / Lsn.total, stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
   S.stars += stars; save();
   tone([523, 659, 784, 1047], .13); speak('Tebrikler! Dersi bitirdin.');
@@ -885,6 +1246,164 @@ function finishLesson(){
     </div>${ups}
     <p style="margin-top:22px"><button class="btn big" data-act="home">Devam</button></p></div>`;
   Lsn = null;
+}
+
+/* ---------- Hızlı Tur ----------
+   Ekran düzenine oyun içinde alıştırır: soru başına kum saati, süre bitince otomatik geçiş,
+   cevap süre içinde değiştirilebilir, tur boyunca doğru/yanlış gösterilmez (sonunda sandıkta açılır).
+   Seviyeleri etkilemez, günde bir kez açılır. Çocuk ekranında sınav sözü geçmez. */
+const TUR_W = {matris:3, hafiza:3, esini:2, parca:3, golge:3, analoji:3, oruntu:1, farkli:1, sayi:1};
+const turToday = () => S.tur.last === dayKey();
+function turPlan(n){
+  const ids = [], cand = MODULES.map(m => m.id);
+  while(ids.length < Math.ceil(n / 2) && cand.length){
+    const w = cand.map(id => TUR_W[id] || 1);
+    let t = Math.random() * w.reduce((a, b) => a + b, 0), k = 0;
+    for(; k < cand.length - 1; k++){ t -= w[k]; if(t <= 0) break; }
+    ids.push(cand.splice(k, 1)[0]);
+  }
+  return ids.flatMap(id => [id, id]).slice(0, n);   // her oyundan arka arkaya 2 soru
+}
+function startTur(){
+  if(!S.settings.turOn || turToday()) return;
+  const plan = turPlan(S.settings.turLen);
+  Lsn = {mode:'tur', phase:'intro', plan, warm:[plan[0], plan[2] || plan[1]], wi:0, k:0, idx:0, total:plan.length,
+         res:[], start:Date.now(), timer:null, tick:null, q:null, sel:null, answered:false, lastMod:null, levelUps:[]};
+  pushNav();
+  const rules = [['⏳','Her sorunun bir kum saati var. Süre bitince sıradaki soru kendiliğinden gelir.'],
+                 ['👆','Bir resme dokun. Fikrini değiştirirsen başka resme dokunabilirsin.'],
+                 ['🎁','Doğru mu yanlış mı, turun sonunda sandığı açınca görürsün!']];
+  app.innerHTML = `<div class="wrap narrow result">
+    <div class="big-ico">⏳</div><h1>Hızlı Tur</h1>
+    <div class="rules">${rules.map(([i, t]) => `<div class="rule"><span>${i}</span><p>${t}</p></div>`).join('')}</div>
+    <button class="btn big" data-act="turwarm">Önce ısınalım 💪</button>
+    <p style="margin-top:14px"><button class="btn ghost sm" data-act="quit">Vazgeç</button></p></div>`;
+  window.scrollTo(0, 0);
+  speak('Hızlı tur! ' + rules.map(r => r[1]).join(' '));
+}
+function turStopClock(){
+  if(!Lsn) return;
+  if(Lsn.timer){ clearTimeout(Lsn.timer); Lsn.timer = null; }
+  if(Lsn.tick){ clearInterval(Lsn.tick); Lsn.tick = null; }
+}
+function turNextQ(){
+  turStopClock();
+  let mid;
+  if(Lsn.phase === 'warm'){
+    if(Lsn.wi >= Lsn.warm.length) return turReady();
+    mid = Lsn.warm[Lsn.wi]; Lsn.idx = Lsn.wi; Lsn.total = Lsn.warm.length;
+  } else {
+    if(Lsn.k >= Lsn.plan.length) return turFinish();
+    mid = Lsn.plan[Lsn.k]; Lsn.idx = Lsn.k; Lsn.total = Lsn.plan.length;
+  }
+  const lvl = S.modules[mid].level, q = MOD[mid].gen(lvl);
+  q.mid = mid; q.level = lvl;
+  Lsn.newGroup = Lsn.phase === 'warm' || mid !== Lsn.lastMod;   // yönerge, oyun değişince bir kez okunur
+  Lsn.q = q; Lsn.lastMod = mid; Lsn.sel = null; Lsn.answered = false;
+  if(q.memo) showMemo(q); else turShowQ(q);
+}
+function turShowQ(q){
+  const warm = Lsn.phase === 'warm', ms = S.settings.turSec * 1000;
+  app.innerHTML = `<div class="lesson tur">
+    <div class="lhead"><button class="iconbtn" data-act="quit" aria-label="Turdan çık">✕</button>
+      <div class="bar"><i style="width:${Lsn.idx / Lsn.total * 100}%"></i></div>
+      <span class="mtag" style="background:var(--orange)">${warm ? '💪 Isınma' : '⏳ ' + (Lsn.idx + 1) + ' / ' + Lsn.total}</span><span class="cd" id="cd"></span></div>
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="prompt"><button class="iconbtn" data-act="speak" aria-label="Soruyu oku">🔊</button><span>${esc(q.prompt)}</span></div>
+    ${q.stem ? `<div class="stem">${q.stem}</div>` : ''}
+    <div class="opts${q.big ? ' big' : ''}">${q.opts.map((o, i) => `<button class="opt${q.wide ? ' wide' : ''}" data-act="opt" data-i="${i}">${o}</button>`).join('')}</div>
+    <div class="turfoot" id="turfoot"></div><div id="sheet" class="sheet"></div></div>`;
+  window.scrollTo(0, 0);
+  Lsn.qStart = Date.now(); Lsn.deadline = Lsn.qStart + ms;
+  const bar = document.getElementById('tbar');
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `width ${ms}ms linear`; bar.style.width = '0%'; }));
+  Lsn.tick = setInterval(turTick, 250);
+  if(Lsn.newGroup) speak(q.prompt);
+}
+function turTick(){
+  if(!Lsn || Lsn.mode !== 'tur') return;
+  const left = Lsn.deadline - Date.now(), cd = document.getElementById('cd');
+  if(cd){ const s = Math.ceil(left / 1000); cd.textContent = s <= 10 && s > 0 ? s : ''; }
+  if(left <= 0) turTimeUp();
+}
+function turPick(i){
+  if(!Lsn || Lsn.answered || !Lsn.q) return;
+  if(Lsn.phase === 'warm') return turWarmAnswer(i);
+  Lsn.sel = i;
+  document.querySelectorAll('.opt').forEach((el, j) => el.classList.toggle('sel', j === i));
+  tone([520], .06);
+  const foot = document.getElementById('turfoot');
+  if(foot && !foot.innerHTML) foot.innerHTML = '<button class="btn blue" data-act="turnext">Hazırım ➜</button><p>İstersen başka resme dokunabilirsin.</p>';
+}
+/* Isınmada her cevabın doğrusu hemen gösterilir */
+function turWarmAnswer(i){
+  turStopClock();
+  const q = Lsn.q, late = i == null, ok = i === q.answer;
+  Lsn.answered = true;
+  document.querySelectorAll('.opt').forEach((el, j) => el.classList.add(j === q.answer ? 'ok' : j === i ? 'bad' : 'dim'));
+  const msg = late ? 'Süre bitti! Doğrusu bu.' : ok ? pick(PRAISE) : pick(ENCOURAGE);
+  if(ok) tone([660, 880]); else tone([300, 220], .18, 'triangle');
+  speak(late ? 'Süre bitti! Olsun, turda süre bitince sıradaki soru kendiliğinden gelir.' : msg);
+  const sh = document.getElementById('sheet');
+  sh.className = 'sheet show ' + (ok ? 'ok' : 'bad');
+  sh.innerHTML = `<div class="sheet-in"><div class="fb">${late ? '⌛' : ok ? '✅' : '👆'} ${msg}</div><button class="btn${ok ? '' : ' red'}" data-act="next">Devam</button></div>`;
+}
+function turTimeUp(){
+  if(!Lsn || Lsn.answered) return;
+  if(Lsn.phase === 'warm') return turWarmAnswer(null);
+  turCommit(true);
+}
+function turCommit(late){
+  turStopClock();
+  if(!Lsn || Lsn.answered) return;
+  const q = Lsn.q; Lsn.answered = true;
+  Lsn.res.push({m:q.mid, l:q.level, ok:Lsn.sel === q.answer ? 1 : 0, to:Lsn.sel == null ? 1 : 0, ms:Date.now() - Lsn.qStart});
+  Lsn.k++;
+  if(!late) return turNextQ();
+  const foot = document.getElementById('turfoot');
+  if(foot) foot.innerHTML = '<p style="font-size:22px">⌛ Süre bitti, sıradaki geliyor!</p>';
+  document.querySelectorAll('.opt').forEach(el => el.classList.add('dim'));
+  tone([440, 330], .12, 'triangle');
+  Lsn.timer = setTimeout(() => { if(Lsn && Lsn.mode === 'tur'){ Lsn.timer = null; turNextQ(); } }, 1200);
+}
+function turReady(){
+  turStopClock();
+  Lsn.phase = 'ready';
+  app.innerHTML = `<div class="wrap narrow result"><div class="big-ico">🚀</div><h1>Isınma tamam!</h1>
+    <p class="hint" style="font-size:18px">Şimdi ${Lsn.plan.length} soruluk tur başlıyor. Cevapların sandıkta saklanacak, sonunda birlikte açacağız!</p>
+    <p style="margin-top:22px"><button class="btn big" data-act="turgo">Başla</button></p></div>`;
+  window.scrollTo(0, 0);
+  speak('Isınma tamam! Şimdi tur başlıyor. Cevapların sandıkta saklanacak.');
+}
+function turFinish(){
+  turStopClock();
+  const res = Lsn.res, n = res.length, c = res.filter(r => r.ok).length;
+  const stars = n && c / n >= .9 ? 3 : n && c / n >= .7 ? 2 : 1;
+  markDone(Date.now() - Lsn.start);
+  S.stars += stars; S.xp += c * 10;
+  S.tur.last = dayKey();
+  S.tur.history.push({t:Date.now(), sec:S.settings.turSec, stars, res});
+  if(S.tur.history.length > 120) S.tur.history.splice(0, S.tur.history.length - 120);
+  save();
+  Lsn = null;
+  app.innerHTML = `<div class="wrap narrow result"><button class="chest" data-act="openchest" aria-label="Sandığı aç">🎁</button>
+    <h1>Tur bitti!</h1><p class="hint" style="font-size:18px">Sandığı açmak için dokun.</p></div>`;
+  window.scrollTo(0, 0);
+  tone([523, 659, 784], .12); speak('Tur bitti! Sandığı açmak için dokun.');
+}
+function turReveal(){
+  const h = S.tur.history[S.tur.history.length - 1]; if(!h) return renderHome();
+  const n = h.res.length, c = h.res.filter(r => r.ok).length;
+  app.innerHTML = `<div class="wrap narrow result"><div class="big-ico">🎉</div><h1>Sandık açıldı!</h1>
+    <div class="rstars">${range(3).map(i => `<span class="${i < h.stars ? '' : 'off'}">⭐</span>`).join('')}</div>
+    <div class="rdots">${h.res.map(r => `<span class="rdot ${r.ok ? 'ok' : r.to ? 'late' : 'bad'}">${r.ok ? '✅' : r.to ? '⌛' : '❌'}</span>`).join('')}</div>
+    <div class="rgrid">
+      <div class="rbox" style="background:var(--green)"><small>Doğru</small><b>${c} / ${n}</b></div>
+      <div class="rbox" style="background:var(--yellow)"><small>Puan</small><b>+${c * 10}</b></div>
+      <div class="rbox" style="background:var(--orange)"><small>Seri</small><b>🔥 ${streakNow()}</b></div>
+    </div>
+    <p style="margin-top:22px"><button class="btn big" data-act="home">Devam</button></p></div>`;
+  tone([523, 659, 784, 1047], .13); speak('Tebrikler! Sandık açıldı, bak neler çıktı!');
 }
 
 /* ---------- 6) Ebeveyn paneli ---------- */
@@ -919,8 +1438,18 @@ function accColor(a){ return a == null ? '#CBD5E1' : a >= .8 ? '#58CC02' : a >= 
 function renderParent(msg){
   const all = Object.values(S.days).reduce((a, d) => ({q:a.q + (d.q || 0), c:a.c + (d.c || 0), ms:a.ms + (d.ms || 0), lessons:a.lessons + (d.lessons || 0)}), {q:0, c:0, ms:0, lessons:0});
   const td = S.days[dayKey()] || {q:0, c:0, ms:0, lessons:0};
-  const activeDays = Object.values(S.days).filter(d => d.q > 0).length;
+  const activeDays = Object.values(S.days).filter(d => d.q > 0 || d.lessons > 0).length;
   const week = Date.now() - 7 * 864e5;
+  const w7 = {d:0, ms:0, l:0};
+  for(let i = 0; i < 7; i++){ const v = S.days[dayKey(dayOffset(-i))]; if(v && (v.q || v.lessons)){ w7.d++; w7.ms += v.ms || 0; w7.l += v.lessons || 0; } }
+
+  // Hızlı Tur geçmişi
+  const turRows = S.tur.history.slice(-8).reverse().map(h => {
+    const n = h.res.length, c = h.res.filter(r => r.ok).length, late = h.res.filter(r => r.to).length, by = {};
+    h.res.forEach(r => { by[r.m] = by[r.m] || [0, 0]; by[r.m][0]++; by[r.m][1] += r.ok; });
+    const hard = Object.entries(by).filter(([, v]) => v[1] < v[0]).map(([m]) => MOD[m] ? MOD[m].name : m).join(', ');
+    return `<tr><td>${fmtDT(h.t)}</td><td>${c} / ${n}</td><td>${late}</td><td>${h.sec} sn</td><td class="wrapok">${hard || '–'}</td></tr>`;
+  }).join('');
 
   // Son 14 gün
   const days = range(14).map(i => { const d = dayOffset(i - 13), k = dayKey(d); return {d, k, v:S.days[k] || {q:0, c:0, ms:0}}; });
@@ -969,6 +1498,7 @@ function renderParent(msg){
       <div class="pc"><small>Genel doğruluk</small><b>${pct(all.q ? all.c / all.q : null)}</b><br><span>${all.c} doğru</span></div>
       <div class="pc"><small>Toplam süre</small><b>${fmtDur(all.ms)}</b><br><span>${activeDays} gün çalıştı</span></div>
       <div class="pc"><small>Seri</small><b>🔥 ${streakNow()} gün</b><br><span>⭐ ${S.stars} · 💎 ${S.xp}</span></div>
+      <div class="pc"><small>Son 7 gün</small><b>${w7.d} gün</b><br><span>${fmtDur(w7.ms)} · ${w7.l} ders/tur</span></div>
     </div>
 
     <div class="card"><h2>Son 14 gün</h2><div class="chart">${chart}</div>
@@ -982,6 +1512,13 @@ function renderParent(msg){
 
     <div class="card"><h2>Seviyelerde ne soruluyor?</h2>${info}</div>
 
+    <div class="card"><h2>⏳ Hızlı Tur</h2>
+      <p class="hint">Tablet uygulamasının ekran düzenine oyun içinde alışması için: her soruda kum saati ve son 10 saniye geri sayımı var. Süre bitince sıradaki soru kendiliğinden gelir; seçilen cevap süre içinde değiştirilebilir. Tur boyunca doğru/yanlış gösterilmez, sonuçlar sonda "sandıkta" açılır. Her soruda 4 resim seçeneği var.
+        Turun başında geri bildirimli 2 ısınma sorusu çözülür. Tur seviyeleri değiştirmez ve günde en fazla bir kez açılır. Çocuğa ekranda sınav, deneme ya da BİLSEM sözü geçmez.
+        Soru başına süre resmî olarak açıklanmadı; ${S.settings.turSec} saniye bir tahmindir, aşağıdaki ayarlardan değiştirebilirsiniz.</p>
+      ${turRows ? `<div class="tw"><table class="tbl"><thead><tr><th>Zaman</th><th>Doğru</th><th>Süresi biten</th><th>Süre</th><th>Yanlış olan oyunlar</th></tr></thead><tbody>${turRows}</tbody></table></div>` : '<p class="hint">Henüz Hızlı Tur oynanmadı.</p>'}
+      ${S.settings.turOn && turToday() ? '<p><button class="btn ghost sm" data-act="turreset">Bugün bir tur daha aç</button></p>' : ''}</div>
+
     <div class="card"><h2>Seviye değişimleri</h2>${events ? `<div class="tw"><table class="tbl"><tbody>${events}</tbody></table></div>` : '<p class="hint">Henüz seviye değişimi yok.</p>'}</div>
 
     <div class="card"><h2>Son yanlışlar</h2>${wrongs ? `<div class="tw"><table class="tbl"><thead><tr><th>Zaman</th><th>Oyun</th><th>Sev.</th><th>Süre</th><th>Soru</th></tr></thead><tbody>${wrongs}</tbody></table></div>` : '<p class="hint">Henüz yanlış cevap yok.</p>'}</div>
@@ -992,7 +1529,10 @@ function renderParent(msg){
         <label class="field">Bir dersteki soru sayısı${sel('set-len', [5,8,10,12,15], S.settings.lessonLen, ' soru')}</label>
         <label class="field">Günlük hedef${sel('set-goal', [1,2,3,4,5], S.settings.dailyGoal, ' ders')}</label>
         <label class="field">Yeni şifre (boş bırakılırsa değişmez)<input id="set-pin" inputmode="numeric" maxlength="4" placeholder="4 rakam"></label>
+        <label class="field">Hızlı Tur: soru başına süre${sel('set-tsec', [30,45,60,75,90], S.settings.turSec, ' sn')}</label>
+        <label class="field">Hızlı Tur: soru sayısı${sel('set-tlen', [6,8,10,12,16,20], S.settings.turLen, ' soru')}</label>
       </div>
+      <label class="chk"><input type="checkbox" id="set-tur"${S.settings.turOn ? ' checked' : ''}> Hızlı Tur açık</label>
       <label class="chk"><input type="checkbox" id="set-tts"${S.settings.tts ? ' checked' : ''}> Soruları sesli oku</label>
       <label class="chk"><input type="checkbox" id="set-sfx"${S.settings.sfx ? ' checked' : ''}> Ses efektleri</label>
       <button class="btn blue" data-act="savesettings">Kaydet</button><span class="ok-msg" id="set-msg">${msg ? esc(msg) : ''}</span></div>
@@ -1054,6 +1594,11 @@ function reportText(){
     `Seri: ${streakNow()} gün`, '', 'Oyunlar (seviye · son 7 gün):'
   ];
   MODULES.forEach(m => { const W = modStats(m.id, week); lines.push(`• ${m.name}: Seviye ${S.modules[m.id].level} · ${pct(W.acc)} (${W.n} soru)`); });
+  const tw = S.tur.history.filter(h => h.t >= week);
+  if(tw.length){
+    const n = tw.reduce((a, h) => a + h.res.length, 0), c = tw.reduce((a, h) => a + h.res.filter(r => r.ok).length, 0), late = tw.reduce((a, h) => a + h.res.filter(r => r.to).length, 0);
+    lines.push('', `Hızlı Tur (son 7 gün): ${tw.length} tur, ${c}/${n} doğru, ${late} soruda süre bitti`);
+  }
   return lines.join('\n');
 }
 function importFile(ev){
@@ -1079,8 +1624,16 @@ const ACT = {
     S = fresh(); S.profile.name = name; S.profile.pin = pin; save(); renderHome();
   },
   start(el){ startLesson(el.dataset.mode); },
-  opt(el){ answer(+el.dataset.i); },
-  next(){ if(Lsn && Lsn.answered){ Lsn.idx++; nextQ(); } },
+  opt(el){ if(Lsn && Lsn.mode === 'tur') turPick(+el.dataset.i); else answer(+el.dataset.i); },
+  next(){
+    if(Lsn && Lsn.mode === 'tur'){ if(Lsn.phase === 'warm' && Lsn.answered){ Lsn.wi++; turNextQ(); } return; }
+    if(Lsn && Lsn.answered){ Lsn.idx++; nextQ(); }
+  },
+  turwarm(){ if(Lsn && Lsn.mode === 'tur' && Lsn.phase === 'intro'){ Lsn.phase = 'warm'; Lsn.wi = 0; turNextQ(); } },
+  turgo(){ if(Lsn && Lsn.mode === 'tur' && Lsn.phase === 'ready'){ Lsn.phase = 'main'; Lsn.k = 0; Lsn.lastMod = null; turNextQ(); } },
+  turnext(){ if(Lsn && Lsn.mode === 'tur' && Lsn.phase === 'main' && Lsn.sel != null) turCommit(false); },
+  openchest(){ turReveal(); },
+  turreset(){ S.tur.last = ''; save(); renderParent('Bugün bir Hızlı Tur daha açılabilir.'); },
   quit(){ quitLesson(); },
   speak(){ if(Lsn && Lsn.q) speak(Lsn.q.prompt, true); },
   home(){ popNav(); renderHome(); },
@@ -1106,6 +1659,9 @@ const ACT = {
     S.settings.dailyGoal = +document.getElementById('set-goal').value;
     S.settings.tts = document.getElementById('set-tts').checked;
     S.settings.sfx = document.getElementById('set-sfx').checked;
+    S.settings.turOn = document.getElementById('set-tur').checked;
+    S.settings.turSec = +document.getElementById('set-tsec').value;
+    S.settings.turLen = +document.getElementById('set-tlen').value;
     save(); renderParent('Kaydedildi ✓');
   },
   exportjson(){
@@ -1144,6 +1700,10 @@ document.addEventListener('gesturestart', ev => ev.preventDefault());   // iPad'
 if('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)))
   navigator.serviceWorker.register('sw.js').catch(() => {});
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* iPad: ses motoru ancak bir dokunuşla açılabiliyor; ilk dokunuşta aç */
+document.addEventListener('pointerdown', () => { if(S && (S.settings.tts || S.settings.sfx)) getCtx(); }, {passive:true});
+preloadVoices();
 
 if(S && S.profile.name && S.profile.pin) renderHome(); else renderSetup();
 </script>

@@ -1,0 +1,362 @@
+[
+ {
+  "id": "soru01",
+  "text": "Sırada hangisi gelmeli?"
+ },
+ {
+  "id": "soru02",
+  "text": "Soru işaretinin yerine hangisi gelmeli?"
+ },
+ {
+  "id": "soru03",
+  "text": "Hangisi diğerlerinden farklı?"
+ },
+ {
+  "id": "soru04",
+  "text": "Boş kutuya hangisi gelmeli?"
+ },
+ {
+  "id": "soru05",
+  "text": "Sırada hangi sayı gelmeli?"
+ },
+ {
+  "id": "soru06",
+  "text": "Soru işaretinin yerine hangi sayı gelmeli?"
+ },
+ {
+  "id": "soru07",
+  "text": "Hepsi kaç tane eder?"
+ },
+ {
+  "id": "soru08",
+  "text": "Soru işareti kaç olmalı?"
+ },
+ {
+  "id": "soru09",
+  "text": "Hangisini gördün?"
+ },
+ {
+  "id": "soru10",
+  "text": "Hangisi aynı sıradaydı?"
+ },
+ {
+  "id": "soru11",
+  "text": "Aynı kareler hangisinde boyalıydı?"
+ },
+ {
+  "id": "soru12",
+  "text": "Hangisi tıpatıp aynısı?"
+ },
+ {
+  "id": "soru13",
+  "text": "Hangisi bu şeklin döndürülmüş hali?"
+ },
+ {
+  "id": "soru14",
+  "text": "Boşluğa hangi parça gelmeli?"
+ },
+ {
+  "id": "soru15",
+  "text": "Bu gölge hangisinin?"
+ },
+ {
+  "id": "soru16",
+  "text": "Birinci nasıl değiştiyse ikinci de öyle değişsin. Hangisi gelmeli?"
+ },
+ {
+  "id": "say-circle",
+  "text": "Kaç tane daire var?"
+ },
+ {
+  "id": "say-square",
+  "text": "Kaç tane kare var?"
+ },
+ {
+  "id": "say-triangle",
+  "text": "Kaç tane üçgen var?"
+ },
+ {
+  "id": "say-star",
+  "text": "Kaç tane yıldız var?"
+ },
+ {
+  "id": "say-diamond",
+  "text": "Kaç tane baklava dilimi var?"
+ },
+ {
+  "id": "say-heart",
+  "text": "Kaç tane kalp var?"
+ },
+ {
+  "id": "say-hexagon",
+  "text": "Kaç tane altıgen var?"
+ },
+ {
+  "id": "say-cross",
+  "text": "Kaç tane artı var?"
+ },
+ {
+  "id": "say-red-circle",
+  "text": "Kaç tane kırmızı daire var?"
+ },
+ {
+  "id": "say-red-square",
+  "text": "Kaç tane kırmızı kare var?"
+ },
+ {
+  "id": "say-red-triangle",
+  "text": "Kaç tane kırmızı üçgen var?"
+ },
+ {
+  "id": "say-red-star",
+  "text": "Kaç tane kırmızı yıldız var?"
+ },
+ {
+  "id": "say-red-diamond",
+  "text": "Kaç tane kırmızı baklava dilimi var?"
+ },
+ {
+  "id": "say-red-heart",
+  "text": "Kaç tane kırmızı kalp var?"
+ },
+ {
+  "id": "say-red-hexagon",
+  "text": "Kaç tane kırmızı altıgen var?"
+ },
+ {
+  "id": "say-red-cross",
+  "text": "Kaç tane kırmızı artı var?"
+ },
+ {
+  "id": "say-blue-circle",
+  "text": "Kaç tane mavi daire var?"
+ },
+ {
+  "id": "say-blue-square",
+  "text": "Kaç tane mavi kare var?"
+ },
+ {
+  "id": "say-blue-triangle",
+  "text": "Kaç tane mavi üçgen var?"
+ },
+ {
+  "id": "say-blue-star",
+  "text": "Kaç tane mavi yıldız var?"
+ },
+ {
+  "id": "say-blue-diamond",
+  "text": "Kaç tane mavi baklava dilimi var?"
+ },
+ {
+  "id": "say-blue-heart",
+  "text": "Kaç tane mavi kalp var?"
+ },
+ {
+  "id": "say-blue-hexagon",
+  "text": "Kaç tane mavi altıgen var?"
+ },
+ {
+  "id": "say-blue-cross",
+  "text": "Kaç tane mavi artı var?"
+ },
+ {
+  "id": "say-green-circle",
+  "text": "Kaç tane yeşil daire var?"
+ },
+ {
+  "id": "say-green-square",
+  "text": "Kaç tane yeşil kare var?"
+ },
+ {
+  "id": "say-green-triangle",
+  "text": "Kaç tane yeşil üçgen var?"
+ },
+ {
+  "id": "say-green-star",
+  "text": "Kaç tane yeşil yıldız var?"
+ },
+ {
+  "id": "say-green-diamond",
+  "text": "Kaç tane yeşil baklava dilimi var?"
+ },
+ {
+  "id": "say-green-heart",
+  "text": "Kaç tane yeşil kalp var?"
+ },
+ {
+  "id": "say-green-hexagon",
+  "text": "Kaç tane yeşil altıgen var?"
+ },
+ {
+  "id": "say-green-cross",
+  "text": "Kaç tane yeşil artı var?"
+ },
+ {
+  "id": "say-yellow-circle",
+  "text": "Kaç tane sarı daire var?"
+ },
+ {
+  "id": "say-yellow-square",
+  "text": "Kaç tane sarı kare var?"
+ },
+ {
+  "id": "say-yellow-triangle",
+  "text": "Kaç tane sarı üçgen var?"
+ },
+ {
+  "id": "say-yellow-star",
+  "text": "Kaç tane sarı yıldız var?"
+ },
+ {
+  "id": "say-yellow-diamond",
+  "text": "Kaç tane sarı baklava dilimi var?"
+ },
+ {
+  "id": "say-yellow-heart",
+  "text": "Kaç tane sarı kalp var?"
+ },
+ {
+  "id": "say-yellow-hexagon",
+  "text": "Kaç tane sarı altıgen var?"
+ },
+ {
+  "id": "say-yellow-cross",
+  "text": "Kaç tane sarı artı var?"
+ },
+ {
+  "id": "say-purple-circle",
+  "text": "Kaç tane mor daire var?"
+ },
+ {
+  "id": "say-purple-square",
+  "text": "Kaç tane mor kare var?"
+ },
+ {
+  "id": "say-purple-triangle",
+  "text": "Kaç tane mor üçgen var?"
+ },
+ {
+  "id": "say-purple-star",
+  "text": "Kaç tane mor yıldız var?"
+ },
+ {
+  "id": "say-purple-diamond",
+  "text": "Kaç tane mor baklava dilimi var?"
+ },
+ {
+  "id": "say-purple-heart",
+  "text": "Kaç tane mor kalp var?"
+ },
+ {
+  "id": "say-purple-hexagon",
+  "text": "Kaç tane mor altıgen var?"
+ },
+ {
+  "id": "say-purple-cross",
+  "text": "Kaç tane mor artı var?"
+ },
+ {
+  "id": "say-orange-circle",
+  "text": "Kaç tane turuncu daire var?"
+ },
+ {
+  "id": "say-orange-square",
+  "text": "Kaç tane turuncu kare var?"
+ },
+ {
+  "id": "say-orange-triangle",
+  "text": "Kaç tane turuncu üçgen var?"
+ },
+ {
+  "id": "say-orange-star",
+  "text": "Kaç tane turuncu yıldız var?"
+ },
+ {
+  "id": "say-orange-diamond",
+  "text": "Kaç tane turuncu baklava dilimi var?"
+ },
+ {
+  "id": "say-orange-heart",
+  "text": "Kaç tane turuncu kalp var?"
+ },
+ {
+  "id": "say-orange-hexagon",
+  "text": "Kaç tane turuncu altıgen var?"
+ },
+ {
+  "id": "say-orange-cross",
+  "text": "Kaç tane turuncu artı var?"
+ },
+ {
+  "id": "aferin1",
+  "text": "Harika!"
+ },
+ {
+  "id": "aferin2",
+  "text": "Süpersin!"
+ },
+ {
+  "id": "aferin3",
+  "text": "Aferin!"
+ },
+ {
+  "id": "aferin4",
+  "text": "Çok iyi!"
+ },
+ {
+  "id": "aferin5",
+  "text": "Mükemmel!"
+ },
+ {
+  "id": "aferin6",
+  "text": "Bravo!"
+ },
+ {
+  "id": "olsun1",
+  "text": "Olsun, doğrusu bu!"
+ },
+ {
+  "id": "olsun2",
+  "text": "Az kaldı, doğrusu bu!"
+ },
+ {
+  "id": "olsun3",
+  "text": "Bir dahakine yaparsın!"
+ },
+ {
+  "id": "seviye",
+  "text": "Yeni seviyeye geçtin!"
+ },
+ {
+  "id": "aklinda",
+  "text": "İyi bak, aklında tut!"
+ },
+ {
+  "id": "dersbitti",
+  "text": "Tebrikler! Dersi bitirdin."
+ },
+ {
+  "id": "tur-giris",
+  "text": "Hızlı tur! Her sorunun bir kum saati var. Süre bitince sıradaki soru kendiliğinden gelir. Bir resme dokun. Fikrini değiştirirsen başka resme dokunabilirsin. Doğru mu yanlış mı, turun sonunda sandığı açınca görürsün!"
+ },
+ {
+  "id": "sure-bitti",
+  "text": "Süre bitti! Doğrusu bu."
+ },
+ {
+  "id": "sure-bitti-isinma",
+  "text": "Süre bitti! Olsun, turda süre bitince sıradaki soru kendiliğinden gelir."
+ },
+ {
+  "id": "isinma-tamam",
+  "text": "Isınma tamam! Şimdi tur başlıyor. Cevapların sandıkta saklanacak."
+ },
+ {
+  "id": "tur-bitti",
+  "text": "Tur bitti! Sandığı açmak için dokun."
+ },
+ {
+  "id": "sandik",
+  "text": "Tebrikler! Sandık açıldı, bak neler çıktı!"
+ }
+]
